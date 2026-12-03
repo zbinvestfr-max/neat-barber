@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Photo from '../../components/Photo.astro';
+import Logomark from '../../components/Logomark.astro';
 import { render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import { getPublishedArticles } from '../../data/mag';
@@ -61,7 +62,7 @@ if (d.faq.length) {
     </section>
     <div class="wrap narrow"><Photo name={d.photo as any} alt={d.photoAlt} style="height:clamp(240px,42vw,420px)" eager sizes="(min-width: 800px) 760px, 100vw" /></div>
     <section class="s s--light" style="margin-top:-140px;padding-top:170px">
-      <div class="wrap narrow prose"><Content /></div>
+      <div class="wrap narrow prose"><Content /><p class="end-mark" aria-hidden="true"><Logomark size={22} /></p></div>
       {d.faq.length > 0 && (
         <div class="wrap narrow" style="margin-top:12px">
           <h2 class="d h-s" style="margin-bottom:12px">Questions fréquentes</h2>
