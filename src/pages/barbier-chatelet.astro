@@ -6,19 +6,16 @@ import Planity from '../components/Planity.astro';
 import { SALON, REVIEWS, SERVICES, euro } from '../data/salon';
 ---
 <Layout title="Barbier à Châtelet : réservez en 30 secondes · NEAT" description="Barbier à Châtelet, Paris 1er. Coupe 35 €, barbe 28 €. Réservez en ligne en 30 secondes, 7j/7 de 10h à 20h." noindex minimal>
-  <section class="s" style="padding:24px 0 28px">
-    <div class="wrap narrow stack">
+  <section class="s lp-s">
+    <div class="wrap lp">
+      <div class="lp__head stack">
       <p class="ey">Barbier · Châtelet – Rivoli</p>
       <h1 class="d h-l">Barbier à Châtelet : votre créneau en 30 secondes</h1>
       <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><strong>{SALON.rating}</strong><span class="muted">· {SALON.reviewsLabel}</span></div>
       <Photo name="coupe-en-action" style="height:220px" eager position="50% 30%" />
-    </div>
-  </section>
-  <section class="s s--light" style="padding:16px 0 32px">
-    <div class="wrap narrow"><Planity minHeight={560} /></div>
-  </section>
-  <section class="s s--light" style="padding-top:8px">
-    <div class="wrap narrow stack">
+      </div>
+      <div class="lp__book"><Planity minHeight={560} /></div>
+      <div class="lp__why stack">
       <h2 class="d h-s">Pourquoi NEAT</h2>
       <ul class="stack-s" style="list-style:none">
         <li>✓ À deux pas du métro Châtelet et du Pont Neuf</li>
@@ -26,9 +23,10 @@ import { SALON, REVIEWS, SERVICES, euro } from '../data/salon';
         <li>✓ Dégradé, ciseaux et barbe à la serviette chaude</li>
         <li>✓ Café, thé et boissons offerts</li>
       </ul>
+      </div>
     </div>
   </section>
-  <section class="s">
+  <section class="s s--card">
     <div class="wrap narrow stack">
       <h2 class="d h-s">Les tarifs</h2>
       <div class="stack-s">

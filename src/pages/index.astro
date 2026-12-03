@@ -12,7 +12,7 @@ const articles = (await getPublishedArticles()).slice(0, 2);
 >
   <section class="hero">
     <div class="wrap grid2" style="padding-left:0;padding-right:0">
-      <Photo name="client" class="ph hero__img" eager position="50% 30%" sizes="(min-width: 900px) 540px, 100vw" />
+      <Photo name="facade" class="ph hero__img" eager position="50% 0%" sizes="(min-width: 900px) 540px, 100vw" />
       <div class="hero__txt wrap stack" style="order:-1">
         <p class="ey">Barbershop · Paris 1er</p>
         <p class="d h-xl hero-title">Là où tout est gris, notre art est <span class="green">couleur.</span></p>
@@ -31,11 +31,16 @@ const articles = (await getPublishedArticles()).slice(0, 2);
   </style>
 
   <section class="s s--light">
-    <div class="wrap narrow stack">
-      <p class="ey">La carte</p>
-      <h2 class="d h-m">Nos prestations</h2>
-      <ServiceList names={['Classic NEAT #1', 'Barbe NEAT', 'Complète NEAT']} />
-      <a class="btn btn--ghost" href="/prestations">Voir toute la carte</a>
+    <div class="wrap split">
+      <div class="stack split__head">
+        <p class="ey">La carte</p>
+        <h2 class="d h-m">Nos prestations</h2>
+        <p class="lead">Coupe, barbe ou les deux : des prestations nettes, au prix affiché, sans supplément.</p>
+      </div>
+      <div class="stack">
+        <ServiceList names={['Classic NEAT #1', 'Barbe NEAT', 'Complète NEAT']} />
+        <a class="btn btn--ghost" href="/prestations">Voir toute la carte</a>
+      </div>
     </div>
   </section>
 
@@ -92,7 +97,7 @@ const articles = (await getPublishedArticles()).slice(0, 2);
 
   <section class="s s--card">
     <div class="wrap grid2">
-      <Photo name="facade-large" style="height:260px" position="50% 50%" />
+      <Photo name="interieur-large" style="height:260px" position="50% 50%" />
       <div class="stack">
         <p class="ey">Le salon</p>
         <h2 class="d h-m">À deux pas de Châtelet</h2>
@@ -108,6 +113,7 @@ const articles = (await getPublishedArticles()).slice(0, 2);
     <div class="wrap stack">
       <p class="ey">Au salon</p>
       <h2 class="d h-m">Les produits Sapiens</h2>
+      <p class="lead">Les produits qu'on utilise au fauteuil, en vente au salon.</p>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
         {['Pommade', 'Poudre', 'Spray'].map((p, i) => (
           <a href="/produits" class="stack-s">
@@ -121,10 +127,12 @@ const articles = (await getPublishedArticles()).slice(0, 2);
   </section>
 
   <section class="s s--green" style="padding:44px 0">
-    <div class="wrap stack" style="gap:14px">
-      <h2 class="d h-s">Offrez une coupe NEAT</h2>
-      <p style="color:#e3ede6">La carte cadeau, valable sur toutes les prestations.</p>
-      <a class="btn btn--light" href="/carte-cadeau" style="align-self:flex-start">Offrir une carte cadeau</a>
+    <div class="wrap gift">
+      <div class="stack" style="gap:8px">
+        <h2 class="d h-s">Offrez une coupe NEAT</h2>
+        <p style="color:#e3ede6">La carte cadeau, valable sur toutes les prestations.</p>
+      </div>
+      <a class="btn btn--light" href="/carte-cadeau">Offrir une carte cadeau</a>
     </div>
   </section>
 

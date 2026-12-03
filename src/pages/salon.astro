@@ -5,23 +5,26 @@ import Icon from '../components/Icon.astro';
 import { SALON } from '../data/salon';
 ---
 <Layout title="Barbier Paris 1er, entre Châtelet et le Pont Neuf · NEAT" description="NEAT, 18 rue des Bourdonnais, Paris 1er : à deux pas de Châtelet, du Pont Neuf et du Louvre. Ouvert 7j/7 de 10h à 20h, avec ou sans rendez-vous.">
-  <Photo name="interieur-large" class="ph" style="height:300px;border-radius:0" eager sizes="100vw" />
-  <section class="s" style="padding-top:28px">
-    <div class="wrap narrow stack">
+  <section class="hero hero--page">
+    <div class="wrap grid2" style="padding-left:0;padding-right:0">
+    <Photo name="interieur-large" class="ph hero__img" eager sizes="(min-width: 900px) 540px, 100vw" />
+    <div class="hero__txt wrap stack">
       <p class="crumbs"><a href="/">Accueil</a> / Le salon</p>
       <h1 class="d h-l">Barbier à Paris 1er, entre Châtelet et le Pont Neuf</h1>
       <p class="lead">NEAT vous reçoit au {SALON.street}, à quelques mètres de la rue de Rivoli. Avec ou sans rendez-vous selon la place, café, thé et boissons offerts.</p>
     </div>
+    </div>
   </section>
   <section class="s s--light">
-    <div class="wrap narrow stack">
+    <div class="wrap grid2" style="align-items:start">
       <div class="card stack">
         <div style="display:flex;gap:12px"><Icon name="pin" color="#2F5D45" /><div><p style="font-weight:600">{SALON.street}, {SALON.postalCode} {SALON.city}</p><a class="link" style="color:var(--green)" href={SALON.mapsHref} target="_blank" rel="noopener">Ouvrir dans Maps</a></div></div>
         <div style="display:flex;gap:12px"><Icon name="clock" color="#2F5D45" /><p style="font-weight:600">{SALON.hoursDisplay}</p></div>
         <div style="display:flex;gap:12px"><Icon name="phone" color="#2F5D45" /><div><a style="font-weight:600" href={SALON.phoneHref}>{SALON.phoneDisplay}</a><p class="muted" style="font-size:14px">WhatsApp : {SALON.whatsappDisplay}</p></div></div>
         <div class="btn-row" style="flex-direction:row"><a class="btn btn--ghost" style="flex:1" href={SALON.phoneHref}>Appeler</a><a class="btn btn--ghost" style="flex:1" href={SALON.whatsappHref} target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
-      <h2 class="d h-s" style="margin-top:16px">Venir au salon</h2>
+      <div class="stack">
+      <h2 class="d h-s">Venir au salon</h2>
       <Photo name="rue" style="height:200px" />
       <div class="stack-s">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div class="chips"><span class="metro">1</span><span class="metro">4</span><span class="metro">7</span><span class="metro">11</span><span class="metro">14</span><span class="metro">A</span><span class="metro">B</span><span class="metro">D</span></div><span class="muted" style="font-size:13px">Châtelet</span></div>
@@ -29,6 +32,7 @@ import { SALON } from '../data/salon';
         <div style="display:flex;justify-content:space-between;align-items:center"><span class="metro">1</span><span class="muted" style="font-size:13px">Louvre – Rivoli</span></div>
       </div>
       <p style="font-size:14px;color:var(--ink2)">Le salon est à quelques minutes à pied de ces trois stations, du Louvre, de la Samaritaine et des Halles.</p>
+      </div>
     </div>
   </section>
   <section class="s">
