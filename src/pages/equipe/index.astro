@@ -1,0 +1,50 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import { SALON, TEAM } from '../../data/salon';
+---
+<Layout title="L'équipe de barbiers NEAT · Paris 1er" description="Rencontrez Clément, Adriana, Steven et Yves, les barbiers de NEAT à Paris 1er. Choisissez votre barbier au moment de réserver.">
+  <section class="s" style="padding-bottom:36px">
+    <div class="wrap stack-s">
+      <p class="crumbs"><a href="/">Accueil</a> / L'équipe</p>
+      <h1 class="d h-l">Rencontrez l'équipe</h1>
+      <p class="lead">Chacun a sa patte, tous suivent le même protocole NEAT. Au moment de réserver, choisissez votre barbier à l'étape « Avec qui ? ».</p>
+    </div>
+  </section>
+  <section class="s s--light">
+    <div class="wrap stack">
+      <div class="team">
+        {TEAM.map((b) => (
+          <article class="stack-s">
+            <Photo name={b.photo as any} style="height:240px" position="50% 30%" sizes="(min-width: 900px) 260px, 50vw" alt="Coupe réalisée au salon NEAT" />
+            <h2 style="font-size:17px;font-weight:600">{b.name}</h2>
+            {b.specialty && <p class="muted" style="font-size:13px;margin-top:-6px">{b.specialty}</p>}
+            {b.published && <a class="btn btn--ghost" style="min-height:44px" href={`/equipe/${b.slug}`}>Voir le profil</a>}
+          </article>
+        ))}
+      </div>
+      <a class="btn btn--green" href="/booking" style="align-self:flex-start">Réserver</a>
+    </div>
+  </section>
+  <section class="s">
+    <div class="wrap grid2">
+      <Photo name="interieur-large" style="height:260px" />
+      <div class="stack">
+        <p class="ey">Notre histoire</p>
+        <h2 class="d h-s">Fondé en {SALON.founded} par Bruno et Zak</h2>
+        <p class="lead">NEAT a ouvert rue des Bourdonnais avec une idée simple : un barbier exigeant au cœur de Paris, où l'on prend le temps de bien faire, du diagnostic au coiffage.</p>
+      </div>
+    </div>
+  </section>
+  <section class="s s--card">
+    <div class="wrap stack-s">
+      <h2 style="font-size:18px;font-weight:600">NEAT recrute</h2>
+      <p class="lead">Barbiers confirmés ou alternants : écrivez-nous avec votre Instagram.</p>
+      <a class="link" href={`mailto:${SALON.email}?subject=Candidature%20NEAT`}>{SALON.email}</a>
+    </div>
+  </section>
+</Layout>
+<style>
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  @media (min-width: 900px) { .team { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import { TEAM, SALON } from '../../data/salon';
+/** Seuls les profils marqués `published: true` dans src/data/salon.ts sont générés. */
+export function getStaticPaths() {
+  return TEAM.filter((b) => b.published).map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+const { b } = Astro.props;
+---
+<Layout title={`${b.name}, barbier chez NEAT · Paris 1er`} description={`${b.name}, barbier NEAT à Paris 1er. ${b.specialty ?? ''} Réservez avec ${b.name} en le choisissant à l'étape « Avec qui ? ».`}>
+  <Photo name={b.photo as any} class="ph" style="height:440px;border-radius:0" eager position="50% 30%" sizes="100vw" />
+  <section class="s" style="padding-top:28px">
+    <div class="wrap narrow stack">
+      <p class="crumbs"><a href="/">Accueil</a> / <a href="/equipe">L'équipe</a> / {b.name}</p>
+      <h1 class="d h-xl">{b.name}</h1>
+      {b.bio && <p class="lead">{b.bio}</p>}
+      {b.instagram && <a class="link" href={b.instagram} target="_blank" rel="noopener">Voir ses réalisations sur Instagram</a>}
+    </div>
+  </section>
+  <section class="s s--card">
+    <div class="wrap narrow stack-s">
+      <h2 style="font-size:18px;font-weight:600">Prendre rendez-vous avec {b.name}</h2>
+      <ol style="padding-left:18px;color:var(--tx2)"><li>Choisissez votre prestation</li><li>À l'étape « Avec qui ? », sélectionnez {b.name}</li><li>Choisissez votre créneau</li></ol>
+      <a class="btn btn--green" href="/booking" style="margin-top:8px">Réserver</a>
+    </div>
+  </section>
+</Layout>
