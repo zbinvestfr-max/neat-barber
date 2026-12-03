@@ -12,6 +12,17 @@ import interieurLarge from '../assets/photos/1b295a53-image.jpg';
 import vueRivoli from '../assets/photos/1f995de8-image.jpg';
 import rue from '../assets/photos/a38af194-image.jpg';
 import interieur from '../assets/photos/6dd0444c-image.jpg';
+import fadeTondeuse from '../assets/photos/fade-tondeuse.jpg';
+import degradeNuque from '../assets/photos/degrade-nuque.jpg';
+import afroCiseaux from '../assets/photos/afro-ciseaux.jpg';
+import coupeCheveuxLongs from '../assets/photos/coupe-cheveux-longs.jpg';
+import soinBarbe from '../assets/photos/soin-barbe.jpg';
+import salonFauteuils from '../assets/photos/salon-fauteuils.jpg';
+import terrasseRue from '../assets/photos/terrasse-rue.jpg';
+import coupeFrange from '../assets/photos/coupe-frange.jpg';
+import coupeMiLongue from '../assets/photos/coupe-mi-longue.jpg';
+import enseigneNeat from '../assets/photos/enseigne-neat.jpg';
+import barbeServiette from '../assets/photos/barbe-serviette.jpg';
 import sapiensPommade from '../assets/produits/pommade-mate.jpg';
 
 export const PHOTOS = {
@@ -29,6 +40,17 @@ export const PHOTOS = {
   rue: { src: rue, alt: 'La rue des Bourdonnais devant le salon' },
   interieur: { src: interieur, alt: 'Les fauteuils du salon NEAT' },
   'sapiens-pommade': { src: sapiensPommade, alt: 'Pommade mate Sapiens' },
+  'fade-tondeuse': { src: fadeTondeuse, alt: "Fade à la tondeuse sur cheveux bouclés, salon NEAT" },
+  'degrade-nuque': { src: degradeNuque, alt: "Dégradé à la nuque réalisé chez NEAT" },
+  'afro-ciseaux': { src: afroCiseaux, alt: "Coupe afro travaillée aux ciseaux chez NEAT" },
+  'coupe-cheveux-longs': { src: coupeCheveuxLongs, alt: "Barbière NEAT coupant des cheveux longs aux ciseaux" },
+  'soin-barbe': { src: soinBarbe, alt: "Soin de la barbe au salon NEAT" },
+  'salon-fauteuils': { src: salonFauteuils, alt: "Les fauteuils de barbier du salon NEAT, Paris 1er" },
+  'terrasse-rue': { src: terrasseRue, alt: "La terrasse devant le salon NEAT, vue vers la rue de Rivoli" },
+  'coupe-frange': { src: coupeFrange, alt: "Coupe homme avec frange réalisée chez NEAT" },
+  'coupe-mi-longue': { src: coupeMiLongue, alt: "Coupe homme mi-longue réalisée chez NEAT" },
+  'enseigne-neat': { src: enseigneNeat, alt: "Panneau NEAT : c'est toi, en mieux" },
+  'barbe-serviette': { src: barbeServiette, alt: "Barbe à la serviette chaude chez NEAT" },
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
