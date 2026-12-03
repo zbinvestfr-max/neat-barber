@@ -319,3 +319,19 @@ a.prod:hover .prod__img img { transform: scale(1.03); }
 .lines__mode--m { background: #fff; color: #1F2023; border: calc(var(--ls) * .08) solid #1F2023; }
 .lines__mode--rer { width: auto; padding: 0 calc(var(--ls) * .22); border-radius: calc(var(--ls) * .22); background: #fff; color: #1F2023; border: calc(var(--ls) * .08) solid #1F2023; font-size: calc(var(--ls) * .38); }
 .s:not(.s--light) .lines__mode { border-color: #fff; }
+
+/* Hero ordi : façade HD (NEAT centré à droite) */
+@media (min-width: 900px) {
+  .hero--full .hero__pic img { object-position: 65% 40%; }
+  .hero--full .hero__shade { background: linear-gradient(90deg, rgba(31,32,35,.93) 0%, rgba(31,32,35,.82) 26%, rgba(31,32,35,.4) 40%, rgba(31,32,35,0) 50%); }
+}
+/* Note Google */
+.rating--g { color: inherit; text-decoration: none; flex-wrap: wrap; }
+.rating--g .g-logo { flex: 0 0 auto; background: #fff; border-radius: 50%; padding: 3px; width: 26px; height: 26px; }
+a.rating--g:hover strong { text-decoration: underline; }
+/* Logo secondaire */
+.footer__brand { display: flex; align-items: center; gap: 14px; }
+.gift-s { position: relative; overflow: hidden; }
+.gift-s__mark { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.gift-s .wrap { position: relative; }
+.end-mark { display: flex; justify-content: center; color: var(--green); margin: 32px 0 0; }
