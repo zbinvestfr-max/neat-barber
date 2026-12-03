@@ -92,7 +92,9 @@ const articles = (await getPublishedArticles()).slice(0, 2);
     <div class="wrap stack">
       <p class="ey">Avis Google</p>
       <div style="display:flex;align-items:baseline;gap:12px"><span class="d" style="font-size:76px">{SALON.rating}</span><span class="muted">sur 5 · {SALON.reviewsLabel}</span></div>
-      <div class="grid2" style="align-items:stretch">
+      <!-- Avis Google en direct (widget Coucou), chargé après accord cookies. Les 2 avis ci-dessous restent en secours. -->
+      <div class="reviews-live" id="neat-emr-mount" aria-live="polite"></div>
+      <div class="grid2 reviews-fallback" style="align-items:stretch">
         {REVIEWS.map((r) => (
           <figure class="card quote">
             <span class="stars" aria-hidden="true">★★★★★</span>
