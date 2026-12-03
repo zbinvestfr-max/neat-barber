@@ -2,6 +2,7 @@
 /** Page d'atterrissage Google Ads : une seule action, réserver. Non indexée (voir robots.txt). */
 import Layout from '../layouts/Layout.astro';
 import Photo from '../components/Photo.astro';
+import GoogleRating from '../components/GoogleRating.astro';
 import Planity from '../components/Planity.astro';
 import { SALON, REVIEWS, SERVICES, euro } from '../data/salon';
 ---
@@ -11,7 +12,7 @@ import { SALON, REVIEWS, SERVICES, euro } from '../data/salon';
       <div class="lp__head stack">
       <p class="ey">Barbier · Châtelet – Rivoli</p>
       <h1 class="d h-l">Barbier à Châtelet : votre créneau en 30 secondes</h1>
-      <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><strong>{SALON.rating}</strong><span class="muted">· {SALON.reviewsLabel}</span></div>
+      <GoogleRating />
       <Photo name="coupe-en-action" style="height:220px" eager position="50% 30%" />
       </div>
       <div class="lp__book"><Planity minHeight={560} /></div>

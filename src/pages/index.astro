@@ -1,13 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Photo from '../components/Photo.astro';
+import GoogleRating from '../components/GoogleRating.astro';
+import Logomark from '../components/Logomark.astro';
 import Lines from '../components/Lines.astro';
 import ServiceList from '../components/ServiceList.astro';
 import { Image } from 'astro:assets';
 import { PRODUITS } from '../data/produits';
 import { getImage } from 'astro:assets';
 import { PHOTOS } from '../data/photos';
-const heroDesk = await getImage({ src: PHOTOS.rue.src, widths: [1200], format: 'webp', quality: 82 });
+const heroDesk = await getImage({ src: PHOTOS['facade-hd'].src, widths: [1280, 1920, 2560], format: 'webp', quality: 80 });
 const heroMob = await getImage({ src: PHOTOS.client.src, widths: [480, 800, 1080], format: 'webp', quality: 78 });
 import { SALON, TEAM, REVIEWS, euro } from '../data/salon';
 import { getPublishedArticles } from '../data/mag';
@@ -28,7 +30,7 @@ const articles = (await getPublishedArticles()).slice(0, 2);
         <p class="ey">Barbershop · Paris 1er</p>
         <p class="d h-xl hero-title">Là où tout est gris, notre art est <span class="green">couleur.</span></p>
         <h1 style="font-size:16px;font-weight:500;color:var(--tx2)">Votre barbier à Paris 1er, entre Châtelet, Rivoli et le Pont Neuf.</h1>
-        <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><strong>{SALON.rating}</strong><span class="muted">· {SALON.reviewsLabel}</span></div>
+        <GoogleRating />
         <div class="btn-row">
           <a class="btn btn--green" href="/booking">Réserver en 30 secondes</a>
           <a class="btn btn--ghost" href={SALON.whatsappHref} target="_blank" rel="noopener">Sans rendez-vous ? Écrivez-nous</a>
@@ -135,7 +137,8 @@ const articles = (await getPublishedArticles()).slice(0, 2);
     </div>
   </section>
 
-  <section class="s s--green" style="padding:44px 0">
+  <section class="s s--green gift-s" style="padding:44px 0">
+    <Logomark class="gift-s__mark" size={220} color="rgba(255,255,255,.07)" />
     <div class="wrap gift">
       <div class="stack" style="gap:8px">
         <h2 class="d h-s">Offrez une coupe NEAT</h2>
