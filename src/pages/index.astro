@@ -4,6 +4,10 @@ import Photo from '../components/Photo.astro';
 import ServiceList from '../components/ServiceList.astro';
 import { Image } from 'astro:assets';
 import { PRODUITS } from '../data/produits';
+import { getImage } from 'astro:assets';
+import { PHOTOS } from '../data/photos';
+const heroDesk = await getImage({ src: PHOTOS.rue.src, widths: [1200], format: 'webp', quality: 82 });
+const heroMob = await getImage({ src: PHOTOS.client.src, widths: [480, 800, 1080], format: 'webp', quality: 78 });
 import { SALON, TEAM, REVIEWS, euro } from '../data/salon';
 import { getPublishedArticles } from '../data/mag';
 const articles = (await getPublishedArticles()).slice(0, 2);
@@ -12,10 +16,14 @@ const articles = (await getPublishedArticles()).slice(0, 2);
   title="Barbier Paris 1er – Châtelet, Rivoli · NEAT Barber Shop"
   description={`Barbier premium à Paris 1er, entre Châtelet et le Pont Neuf. Coupe, barbe à la serviette chaude, rituel Signature. ${SALON.rating}/5 sur ${SALON.reviewsLabel}. Réservez en 30 secondes.`}
 >
-  <section class="hero">
-    <div class="wrap grid2" style="padding-left:0;padding-right:0">
-      <Photo name="facade" class="ph hero__img" eager position="50% 0%" sizes="(min-width: 900px) 540px, 100vw" />
-      <div class="hero__txt wrap stack" style="order:-1">
+  <section class="hero hero--full">
+    <picture class="hero__pic">
+      <source media="(min-width: 900px)" srcset={heroDesk.srcSet.attribute} sizes="100vw" type="image/webp" />
+      <img src={heroMob.src} srcset={heroMob.srcSet.attribute} sizes="100vw" alt="La devanture du salon NEAT, rue des Bourdonnais à Paris 1er" fetchpriority="high" loading="eager" width="1080" height="1350" />
+    </picture>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="wrap hero__content">
+      <div class="hero__txt stack">
         <p class="ey">Barbershop · Paris 1er</p>
         <p class="d h-xl hero-title">Là où tout est gris, notre art est <span class="green">couleur.</span></p>
         <h1 style="font-size:16px;font-weight:500;color:var(--tx2)">Votre barbier à Paris 1er, entre Châtelet, Rivoli et le Pont Neuf.</h1>
@@ -28,9 +36,6 @@ const articles = (await getPublishedArticles()).slice(0, 2);
       </div>
     </div>
   </section>
-  <style>
-    @media (max-width: 899px) { .hero .hero__txt { order: 0 !important; } }
-  </style>
 
   <section class="s s--light">
     <div class="wrap split">
