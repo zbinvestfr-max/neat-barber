@@ -65,7 +65,7 @@ test.describe('Homepage', () => {
     
     // Check hero title contains expected text
     const heroTitle = page.locator('.hero-title');
-    await expect(heroTitle).toContainText(/expérience/i);
+    await expect(heroTitle).toContainText(/couleur/i);
   });
 
   test('should not have console errors', async ({ page }) => {
