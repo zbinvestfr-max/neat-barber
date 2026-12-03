@@ -362,3 +362,5 @@ a.rating--g:hover strong { text-decoration: underline; }
 .reviews-live:empty { display: none; }
 .reviews-live:not(:empty) + .reviews-fallback { display: none; }
 .reviews-live { min-height: 0; }
+/* Produits sur fond foncé (accueil) */
+.s:not(.s--light) .prod__usage { color: var(--tx2); }
