@@ -13,7 +13,7 @@ const heroDesk = await getImage({ src: PHOTOS['facade-hd'].src, widths: [1280, 1
 const heroMob = await getImage({ src: PHOTOS.client.src, widths: [480, 800, 1080], format: 'webp', quality: 78 });
 import { SALON, TEAM, REVIEWS, euro } from '../data/salon';
 import { getPublishedArticles } from '../data/mag';
-const articles = (await getPublishedArticles()).slice(0, 2);
+const articles = (await getPublishedArticles()).slice(0, 3);
 ---
 <Layout
   title="Barbier Paris 1er – Châtelet, Rivoli · NEAT Barber Shop"
@@ -169,17 +169,20 @@ const articles = (await getPublishedArticles()).slice(0, 2);
   </section>
 
   {articles.length > 0 && (
-    <section class="s">
+    <section class="s s--light">
       <div class="wrap stack">
         <p class="ey">Le Mag</p>
         <h2 class="d h-m">Conseils de barbier</h2>
-        {articles.map((a) => (
-          <a href={`/le-mag/${a.id}`} style="display:flex;gap:14px;align-items:center">
-            <span class="muted" style="font-size:11px;letter-spacing:.16em;text-transform:uppercase">{a.data.category}</span>
-            <h3 style="font-size:16px;font-weight:600">{a.data.title}</h3>
-          </a>
-        ))}
-        <a class="link" href="/le-mag">Tous les articles</a>
+        <div class="mag-cards">
+          {articles.map((a) => (
+            <a href={`/le-mag/${a.id}`} class="mag-card">
+              <Photo name={a.data.photo as any} alt={a.data.photoAlt} position={a.data.photoPosition} style="height:200px" sizes="(min-width: 900px) 360px, 100vw" />
+              <p class="ey" style="font-size:10px;margin-top:12px">{a.data.category} · {a.data.readingTime} min</p>
+              <h3>{a.data.title}</h3>
+            </a>
+          ))}
+        </div>
+        <a class="btn btn--ghost" href="/le-mag" style="align-self:flex-start">Tous les articles</a>
       </div>
     </section>
   )}
