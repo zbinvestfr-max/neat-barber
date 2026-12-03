@@ -281,3 +281,23 @@ a.prod:hover .prod__img img { transform: scale(1.03); }
 .prod__row strong { font-size: 15px; }
 .prod__usage { font-size: 13px; color: var(--ink-mu); }
 .prod__detail { font-size: 14px; color: var(--ink2); line-height: 1.5; }
+
+/* Hero accueil : portrait sur mobile, photo plein écran sur ordinateur */
+.hero--full .hero__pic { display: block; }
+.hero--full .hero__pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 78vh; object-fit: cover; object-position: 50% 0%; }
+.hero--full .hero__shade { display: none; }
+.hero--full .hero__txt { padding-top: 28px; padding-bottom: 40px; }
+@media (min-width: 900px) {
+  .hero--full { height: calc(100vh - var(--header-h)); min-height: 600px; max-height: 920px; overflow: hidden; }
+  .hero--full .hero__pic, .hero--full .hero__shade { position: absolute; inset: 0; }
+  .hero--full .hero__pic img { height: 100%; max-height: none; aspect-ratio: auto; object-position: 0% 45%; }
+  .hero--full .hero__shade { display: block; background: linear-gradient(90deg, rgba(31,32,35,.92) 0%, rgba(31,32,35,.78) 30%, rgba(31,32,35,.25) 52%, rgba(31,32,35,0) 68%); }
+  .hero--full .hero__content { position: relative; height: 100%; display: flex; align-items: center; }
+  .hero--full .hero__txt { max-width: 520px; padding: 0; }
+}
+@media (min-width: 900px) {
+  .hero--full .hero__content { max-width: none; padding-left: clamp(40px, 6vw, 120px); padding-right: 40px; }
+  .hero--full .hero__txt { max-width: 470px; }
+  .hero--full .hero-title { font-size: clamp(52px, 4.4vw, 76px); }
+  .hero--full .hero__shade { background: linear-gradient(90deg, rgba(31,32,35,.9) 0%, rgba(31,32,35,.78) 24%, rgba(31,32,35,.35) 40%, rgba(31,32,35,0) 54%); }
+}
