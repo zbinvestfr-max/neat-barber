@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import Lines from '../components/Lines.astro';
+import Logomark from '../components/Logomark.astro';
 import { SALON } from '../data/salon';
 
 const faq = [
@@ -40,9 +41,18 @@ const jsonld = {
         <p>Le salon se distingue par son atmosphère sobre, élégante et chaleureuse. Gris, noir, plantes vertes, lumière nette : tout est fait pour que tu te sentes bien dès que tu passes la porte. On t'offre un café ou un thé, la musique tourne, on discute ou on te laisse souffler. Chaque visite doit être un vrai moment de détente, pas une coupe à la chaîne.</p>
         <h3>Des barbiers expérimentés</h3>
         <p>Notre équipe maîtrise toutes les coupes : dégradés à blanc ou plus doux, taper, burst fade, coupes aux ciseaux, cheveux longs, boucles et cheveux afro, barbe à la serviette chaude. Chaque coupe commence par un diagnostic, parce que la bonne coupe est celle qui va à ta tête, pas celle de la photo. <a href="/equipe">Découvre l'équipe</a>.</p>
-        <h3>C'est toi, en mieux</h3>
-        <p>C'est notre devise, affichée au salon. Tu ressors net, avec les bons conseils pour garder ta coupe et les <a href="/produits">produits Sapiens</a> qu'on utilise au fauteuil, si tu veux refaire le geste chez toi. Le détail de toutes les prestations et de leurs prix est sur <a href="/prestations">la carte</a>.</p>
+        <h3>Tu ressors net</h3>
+        <p>Tu repars avec une coupe qui te ressemble, les bons conseils pour la garder et, si tu veux refaire le geste chez toi, les <a href="/produits">produits Sapiens</a> qu'on utilise au fauteuil. Le détail de toutes les prestations et de leurs prix est sur <a href="/prestations">la carte</a>.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="s s--green manifesto">
+    <Logomark class="manifesto__mark" size={300} color="rgba(255,255,255,.07)" />
+    <div class="wrap narrow stack">
+      <p class="ey" style="color:#cfe3d5">Notre signature</p>
+      <p class="d manifesto__t"><span>Là où tout est gris,</span> notre art est couleur.</p>
+      <p class="manifesto__p">Le gris, c'est Paris : le métro, le bitume, les journées qui se ressemblent. Notre salon aussi joue la sobriété, exprès, pour que rien ne te vole la vedette. La couleur, c'est ce qu'on met dans chaque coupe : ton style, ta personnalité, l'allure avec laquelle tu repars.</p>
     </div>
   </section>
 
@@ -111,5 +121,10 @@ const jsonld = {
   .prose-s--dark { color: var(--tx2); font-size: 15px; }
   .prose-s--dark strong { color: var(--tx); }
   .prose-s--dark a { color: var(--green-l); }
+  .manifesto { position: relative; overflow: hidden; }
+  .manifesto .wrap { position: relative; }
+  .manifesto__t { font-size: clamp(40px, 6vw, 72px); line-height: 1; color: #fff; text-transform: uppercase; }
+  .manifesto__t span { color: rgba(242,242,242,.55); }
+  .manifesto__p { color: #e3ede6; font-size: 16px; line-height: 1.7; max-width: 560px; }
   .faq p { color: var(--tx2); margin-top: 10px; line-height: 1.6; }
 </style>
