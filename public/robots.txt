@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /barbier-chatelet
+
+Sitemap: https://neatparis.fr/sitemap.xml
