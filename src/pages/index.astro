@@ -2,7 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Photo from '../components/Photo.astro';
 import ServiceList from '../components/ServiceList.astro';
-import { SALON, TEAM, REVIEWS } from '../data/salon';
+import { Image } from 'astro:assets';
+import { PRODUITS } from '../data/produits';
+import { SALON, TEAM, REVIEWS, euro } from '../data/salon';
 import { getPublishedArticles } from '../data/mag';
 const articles = (await getPublishedArticles()).slice(0, 2);
 ---
@@ -113,12 +115,13 @@ const articles = (await getPublishedArticles()).slice(0, 2);
     <div class="wrap stack">
       <p class="ey">Au salon</p>
       <h2 class="d h-m">Les produits Sapiens</h2>
-      <p class="lead">Les produits qu'on utilise au fauteuil, en vente au salon.</p>
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
-        {['Pommade', 'Poudre', 'Spray'].map((p, i) => (
-          <a href="/produits" class="stack-s">
-            <div class="tile"><span>Sapiens</span><span class="d">{p}</span></div>
-            <span style="font-size:13px;font-weight:600">{['Pommade', 'Poudre texturisante', 'Spray eau de mer'][i]}</span>
+      <p class="lead">Les produits qu'on utilise au fauteuil, en vente au salon à 18 € pièce.</p>
+      <div class="prod-grid prod-grid--compact">
+        {PRODUITS.map((p) => (
+          <a href="/produits" class="prod">
+            <div class="prod__img"><Image src={p.img} alt={`Sapiens ${p.name}`} widths={[300, 500]} sizes="(min-width: 900px) 260px, 45vw" format="webp" quality={78} loading="lazy" /></div>
+            <div class="prod__row"><h3>{p.name}</h3><strong>{euro(p.price)}</strong></div>
+            <p class="prod__usage">{p.usage}</p>
           </a>
         ))}
       </div>

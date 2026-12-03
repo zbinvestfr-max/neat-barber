@@ -11,7 +11,7 @@ const faq: [string, string][] = [
   ['Coupez-vous les cheveux bouclés et afro ?', 'Oui, nos barbiers travaillent tous les types de cheveux : raides, ondulés, bouclés et afro.'],
   ['Puis-je choisir mon barbier ?', "Oui. Au moment de réserver, choisissez votre barbier à l'étape « Avec qui ? », ou laissez « Sans préférence »."],
   ['Comment annuler ou déplacer un rendez-vous ?', 'Depuis le lien reçu dans le SMS de confirmation ou depuis votre compte Planity. Vous pouvez aussi nous appeler.'],
-  ['Vendez-vous des produits coiffants ?', 'Oui, les produits Sapiens utilisés au fauteuil sont en vente au salon : pommade, poudre texturisante, spray eau de mer…'],
+  ['Vendez-vous des produits coiffants ?', 'Oui, les produits Sapiens utilisés au fauteuil sont en vente au salon, 18 € pièce : poudre coiffante, pommade mate, spray texturant et crème bouclante.'],
 ];
 const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---

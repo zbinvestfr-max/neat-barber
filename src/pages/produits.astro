@@ -1,39 +1,47 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-const products = [
-  ['Poudre texturisante', 'Volume et effet mat'],
-  ['Spray eau de mer', 'Texture naturelle, effet décoiffé'],
-  ['Gel de rasage', 'Pour un rasage net et confortable'],
-  ['Exfoliant visage', 'Le soin utilisé au fauteuil'],
-];
+import { PRODUITS } from '../data/produits';
+import { SITE_URL, euro } from '../data/salon';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Produits Sapiens en vente chez NEAT',
+  itemListElement: PRODUITS.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Product',
+      name: `Sapiens ${p.name} ${p.format}`,
+      brand: { '@type': 'Brand', name: 'Sapiens' },
+      description: p.usage,
+      offers: { '@type': 'Offer', price: p.price, priceCurrency: 'EUR', availability: 'https://schema.org/InStoreOnly', seller: { '@id': `${SITE_URL}/#salon` } },
+    },
+  })),
+};
 ---
-<Layout title="Produits coiffants Sapiens · NEAT Barber Shop Paris 1er" description="Pommade, poudre texturisante, spray eau de mer : les produits Sapiens utilisés au fauteuil chez NEAT, en vente au salon, rue des Bourdonnais.">
+<Layout title="Produits coiffants Sapiens à 18 € · NEAT Barber Shop Paris 1er" description="Poudre coiffante, pommade mate, spray texturant et crème bouclante Sapiens : les produits utilisés au fauteuil chez NEAT, 18 € pièce, en vente au salon." jsonld={jsonld}>
   <section class="s" style="padding-bottom:36px">
     <div class="wrap narrow stack-s">
       <p class="crumbs"><a href="/">Accueil</a> / Produits</p>
       <h1 class="d h-l">Nos produits Sapiens</h1>
-      <p class="lead">Les produits qu'on utilise au fauteuil, pour refaire votre coiffure chez vous. En vente au salon : votre barbier vous montre le geste en fin de coupe.</p>
+      <p class="lead">Les produits qu'on utilise au fauteuil, pour refaire votre coiffure chez vous. {euro(18)} pièce, en vente au salon : votre barbier vous montre le geste en fin de coupe.</p>
     </div>
   </section>
   <section class="s s--light">
-    <div class="wrap narrow stack">
-      <article class="stack-s">
-        <div class="tile tile--xl"><span>Sapiens · best-seller du salon</span><span class="d">Pommade</span></div>
-        <h2 style="font-size:18px;font-weight:600">Pommade</h2>
-        <p style="color:var(--ink2)">Pour coiffer et tenir toute la journée. Demandez conseil à votre barbier pour le fini qui vous va.</p>
-      </article>
-      <div class="pgrid">
-        {products.map(([n, d]) => (
-          <article class="stack-s">
-            <div class="tile tile--l"><span>Sapiens</span><span class="d">{n}</span></div>
-            <h2 style="font-size:15px;font-weight:600">{n}</h2>
-            <p style="font-size:13px;color:var(--ink-mu)">{d}</p>
+    <div class="wrap">
+      <div class="prod-grid">
+        {PRODUITS.map((p) => (
+          <article class="prod">
+            <div class="prod__img"><Image src={p.img} alt={`Sapiens ${p.name} ${p.format}`} widths={[300, 500, 800]} sizes="(min-width: 900px) 260px, 45vw" format="webp" quality={80} loading="lazy" /></div>
+            <div class="prod__row"><h2>{p.name}</h2><strong>{euro(p.price)}</strong></div>
+            <p class="prod__usage">{p.usage} · {p.format}</p>
+            <p class="prod__detail">{p.detail}</p>
           </article>
         ))}
       </div>
+      <p class="note" style="margin-top:28px">En vente uniquement au salon, 18 rue des Bourdonnais. Demandez conseil à votre barbier pendant votre coupe.</p>
     </div>
   </section>
 </Layout>
-<style>
-  .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-</style>
