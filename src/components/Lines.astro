@@ -1,0 +1,28 @@
+---
+/**
+ * Pastilles des lignes de métro et de RER, aux couleurs officielles d'Île-de-France Mobilités.
+ * Métro : rond plein de la couleur de la ligne. RER : rond cerclé de la couleur de la ligne.
+ */
+interface Props { metro?: string[]; rer?: string[]; size?: number }
+const { metro = [], rer = [], size = 30 } = Astro.props;
+const METRO: Record<string, [string, string]> = {
+  '1': ['#FFCD00', '#1F2023'], '4': ['#C04191', '#fff'], '7': ['#FA9ABA', '#1F2023'],
+  '11': ['#8D5E2A', '#fff'], '14': ['#62259D', '#fff'],
+};
+const RER: Record<string, string> = { A: '#E2231A', B: '#5291CE', D: '#00814F' };
+const label = [metro.length ? `Métro ${metro.join(', ')}` : '', rer.length ? `RER ${rer.join(', ')}` : ''].filter(Boolean).join(' · ');
+---
+<span class="lines" role="img" aria-label={label} style={`--ls:${size}px`}>
+  {metro.length > 0 && (
+    <span class="lines__g" aria-hidden="true">
+      <span class="lines__mode lines__mode--m">M</span>
+      {metro.map((l) => <span class="lines__m" style={`background:${METRO[l]?.[0] ?? '#888'};color:${METRO[l]?.[1] ?? '#fff'}`}>{l}</span>)}
+    </span>
+  )}
+  {rer.length > 0 && (
+    <span class="lines__g" aria-hidden="true">
+      <span class="lines__mode lines__mode--rer">RER</span>
+      {rer.map((l) => <span class="lines__r" style={`border-color:${RER[l] ?? '#888'};color:${RER[l] ?? '#888'}`}>{l}</span>)}
+    </span>
+  )}
+</span>
