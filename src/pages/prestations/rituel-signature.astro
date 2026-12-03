@@ -12,7 +12,7 @@ const jsonld = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<Layout title="Rituel Signature : coupe, barbe et serviette chaude à Paris 1er · NEAT" description="Le rituel Signature NEAT : diagnostic, shampoing, coupe, barbe à la serviette chaude et soin du visage. 1 h, 65 €, à deux pas de Châtelet." jsonld={jsonld} barLabel="Réserver · 65 €">
+<Layout title="Rituel Signature : coupe, barbe, serviette chaude · NEAT" description="Le rituel Signature NEAT : diagnostic, shampoing, coupe, barbe à la serviette chaude et soin du visage. 1 h, 65 €, à deux pas de Châtelet." jsonld={jsonld} barLabel="Réserver · 65 €">
   <section class="hero hero--page">
     <div class="wrap grid2" style="padding-left:0;padding-right:0">
     <Photo name="soin-visage" class="ph hero__img" eager position="50% 12%" sizes="(min-width: 900px) 540px, 100vw" />
