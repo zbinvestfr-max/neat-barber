@@ -1,0 +1,29 @@
+---
+import { SERVICES, euro, type Service } from '../data/salon';
+interface Props { categories?: Service['category'][]; showFeatured?: boolean; headings?: boolean; names?: string[] }
+const { categories = ['Coupe', 'Barbe', 'Forfaits'], showFeatured = true, headings = false, names } = Astro.props;
+const featured = SERVICES.find((s) => s.featured);
+---
+{categories.map((cat) => (
+  <div hidden={names ? !SERVICES.some((s) => s.category === cat && names.includes(s.name)) : undefined}>
+    {headings && <h2 class="ey" style="margin-bottom:4px">{cat}</h2>}
+    <div class="prices">
+      {SERVICES.filter((s) => s.category === cat && !(showFeatured && s.featured) && (!names || names.includes(s.name))).map((s) => (
+        <a class="price" href="/booking">
+          <div><h3>{s.name}</h3><p>{s.detail} · {s.duration}</p></div>
+          <div class="price__r"><strong>{euro(s.price)}</strong><span>Réserver</span></div>
+        </a>
+      ))}
+    </div>
+  </div>
+))}
+{showFeatured && featured && (
+  <a class="feature" href="/prestations/rituel-signature">
+    <div>
+      <span class="ey" style="font-size:10px">L'expérience NEAT</span>
+      <h3 style="font-size:17px;font-weight:600;margin-top:4px">{featured.name}</h3>
+      <p>{featured.detail} · {featured.duration}</p>
+    </div>
+    <strong>{euro(featured.price)}</strong>
+  </a>
+)}

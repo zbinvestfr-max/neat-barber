@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { SALON } from '../data/salon';
+interface Props { mode?: 'book' | 'contact'; label?: string; href?: string }
+const { mode = 'book', label, href = '/booking' } = Astro.props;
+---
+<div class="bbar">
+  {mode === 'book' ? (
+    <>
+      <a class="btn btn--green" href={href}>{label ?? 'Réserver'}</a>
+      <a class="icon-btn" href={SALON.whatsappHref} target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><Icon name="chat" /></a>
+      <a class="icon-btn" href={SALON.phoneHref} aria-label="Appeler le salon"><Icon name="phone" /></a>
+    </>
+  ) : (
+    <>
+      <a class="btn btn--ghost" href={SALON.whatsappHref} target="_blank" rel="noopener" style="font-size:14px">Une question ? WhatsApp</a>
+      <a class="btn btn--ghost" href={SALON.phoneHref} style="flex:0 0 auto;font-size:14px">Appeler</a>
+    </>
+  )}
+</div>

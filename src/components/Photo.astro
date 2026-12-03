@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import { PHOTOS, type PhotoKey } from '../data/photos';
+
+interface Props {
+  name: PhotoKey;
+  class?: string;
+  style?: string;
+  sizes?: string;
+  position?: string;
+  eager?: boolean;
+  alt?: string;
+}
+const { name, class: cls = 'ph', style = '', sizes = '(min-width: 900px) 560px, 100vw', position = '50% 40%', eager = false, alt } = Astro.props;
+const p = PHOTOS[name];
+---
+<div class={cls} style={style}>
+  <Image
+    src={p.src}
+    alt={alt ?? p.alt}
+    widths={[400, 700, 1000]}
+    sizes={sizes}
+    format="webp"
+    quality={78}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    style={`object-position:${position}`}
+  />
+</div>

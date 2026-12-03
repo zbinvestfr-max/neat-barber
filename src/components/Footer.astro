@@ -1,248 +1,33 @@
 ---
-const year = new Date().getFullYear();
+import { SALON, NAV } from '../data/salon';
 ---
-
 <footer class="footer">
-  <div class="footer-contact-information">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="contact-info-item">
-            <div class="icon-box">
-              <img src="/images/icon-location.svg" alt="" />
-            </div>
-            <h3>Notre adresse</h3>
-            <p>
-              18 rue des Bourdonnais <br />75001, Paris<br /> France
-            </p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="contact-info-item">
-            <div class="icon-box">
-              <img src="/images/icon-email-phone.svg" alt="" />
-            </div>
-            <h3>Contact</h3>
-            <p>
-              Tél : 09 56 27 43 31 <br />Email : contact@neatparis.fr<br />
-            </p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="contact-info-item">
-            <div class="icon-box">
-              <img src="/images/icon-working-hours.svg" alt="" />
-            </div>
-            <h3>Horaires</h3>
-            <p>Lundi - Dimanche</p>
-            <p>10h - 20h</p>
-          </div>
-        </div>
+  <div class="wrap">
+    <span class="d">NEAT</span>
+    <div class="footer__grid">
+      <div>
+        <p>{SALON.street}<br />{SALON.postalCode} {SALON.city}</p>
+        <p><a href={SALON.mapsHref} target="_blank" rel="noopener">Itinéraire</a></p>
+      </div>
+      <div>
+        <p>{SALON.hoursDisplay}</p>
+        <p><a href={SALON.phoneHref}>{SALON.phoneDisplay}</a> · <a href={SALON.whatsappHref} target="_blank" rel="noopener">WhatsApp {SALON.whatsappDisplay}</a></p>
+        <p><a href={`mailto:${SALON.email}`}>{SALON.email}</a></p>
+      </div>
+      <div class="footer__links">
+        {NAV.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="/faq">FAQ</a>
+        <a href="/booking">Réserver</a>
       </div>
     </div>
-  </div>
-  <div class="footer-main">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-4">
-          <div class="footer-logo">
-            <h2
-              style="color: white; font-size: 50px; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; margin: 0;"
-            >
-              NEAT
-            </h2>
-          </div>
-          <div class="footer-social">
-            <ul>
-              <li>
-                <a
-                  href="https://www.instagram.com/neat_paris/"
-                  target="_blank"
-                  aria-label="Instagram"
-                  ><i class="fa-brands fa-instagram"></i></a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://www.tiktok.com/@neat_paris/"
-                  target="_blank"
-                  aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://maps.app.goo.gl/dd8PJrLagtaLNgdj8"
-                  target="_blank"
-                  aria-label="Google Maps"
-                  ><i class="fa-solid fa-map-location"></i></a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-lg-8">
-          <div class="footer-menu">
-            <ul>
-              <li>
-                <a href="/#prices">TARIFS</a>
-              </li>
-              <li>
-                <a href="/#gallery">GALERIE</a>
-              </li>
-              <li>
-                <a href="/le-mag">LE MAG</a>
-              </li>
-              <li>
-                <a href="/mentions-legales">Mentions légales</a>
-              </li>
-              <li>
-                <a href="/politique-confidentialite">Confidentialité</a>
-              </li>
-              <li>
-                <a href="/politique-cookies">Cookies</a>
-              </li>
-              <li>
-                <a href="#" data-neat-open-cookies>Gérer les cookies</a>
-              </li>
-            </ul>
-          </div>
-          <div class="copyright">
-            <p>Copyright &copy; {year} NEAT. Tous droits réservés.</p>
-          </div>
-        </div>
-      </div>
+    <div class="footer__legal">
+      <a href={SALON.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a href={SALON.tiktok} target="_blank" rel="noopener">TikTok</a>
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/politique-confidentialite">Confidentialité</a>
+      <a href="/politique-cookies">Cookies</a>
+      <a href="#" data-neat-open-cookies>Gérer les cookies</a>
+      <span>© {new Date().getFullYear()} NEAT · {SALON.street}, {SALON.district}</span>
     </div>
   </div>
 </footer>
-
-<style>
-  /* Styles for footer social icons */
-  .footer-social ul {
-    display: flex;
-    list-style: none;
-    padding: 0;
-    margin: 20px 0 0 0;
-    gap: 15px;
-  }
-
-  .footer-social a {
-    color: #ffffff;
-    font-size: 16px;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .footer-social a:hover {
-    color: #ffffff;
-    transform: translateY(-2px);
-    background-color: rgba(107, 122, 107, 0.7);
-  }
-
-  .footer-menu ul {
-    display: flex;
-    flex-wrap: wrap;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    gap: 12px 16px;
-    justify-content: flex-end;
-    align-items: center;
-  }
-
-  .footer-menu ul li {
-    margin: 0;
-  }
-
-  .footer-menu a {
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.3s ease;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-  }
-
-  @media (min-width: 992px) {
-    .footer-menu ul {
-      flex-wrap: nowrap;
-      gap: 10px 12px;
-    }
-
-    .footer-menu a {
-      font-size: 0.72rem;
-      letter-spacing: 0.35px;
-    }
-  }
-
-  @media (min-width: 1200px) {
-    .footer-menu ul {
-      gap: 14px 18px;
-    }
-
-    .footer-menu a {
-      font-size: 0.8rem;
-    }
-  }
-
-  .footer-menu a:hover {
-    color: #6b7a6b;
-  }
-
-  .footer-menu a.btn-booking {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #4a5d4a 0%, #6b7a6b 100%);
-    color: #ffffff;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 10px rgba(74, 93, 74, 0.3);
-  }
-
-  .footer-menu a.btn-booking:hover {
-    background: linear-gradient(135deg, #3a4a3a 0%, #5a6a5a 100%);
-    color: #ffffff;
-    transform: translateY(-2px);
-  }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    .footer-menu ul {
-      justify-content: center;
-      margin-bottom: 15px;
-    }
-
-    .footer-social ul {
-      justify-content: center;
-    }
-
-    .copyright {
-      text-align: center;
-    }
-  }
-
-  @media (max-width: 576px) {
-    .footer-menu ul {
-      flex-direction: column;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .footer-menu a.btn-booking {
-      padding: 8px 14px;
-      font-size: 0.8rem;
-    }
-  }
-</style>

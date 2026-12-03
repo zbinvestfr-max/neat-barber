@@ -1,0 +1,32 @@
+---
+/**
+ * Module de réservation Planity (inchangé : même clé, mêmes scripts).
+ * Seule la couleur principale passe au vert NEAT.
+ */
+const planityKey = import.meta.env.PUBLIC_PLANITY_KEY;
+interface Props { minHeight?: number }
+const { minHeight = 640 } = Astro.props;
+---
+<div class="planity-box">
+  <div id="planity-container" style={`min-height:${minHeight}px`}></div>
+</div>
+<noscript>
+  <p class="note" style="margin-top:12px">La réservation en ligne nécessite JavaScript. Vous pouvez aussi réserver sur <a href="https://www.planity.com/neat-rivoli-barbershop-75001-paris">notre page Planity</a> ou nous appeler.</p>
+</noscript>
+<script is:inline define:vars={{ planityKey }}>
+  (function () {
+    var container = document.getElementById('planity-container');
+    if (!container) return;
+    if (!planityKey || planityKey === 'undefined' || String(planityKey).trim() === '') {
+      container.innerHTML = '<p style="padding:32px;text-align:center">La réservation en ligne est momentanément indisponible. <a href="https://www.planity.com/neat-rivoli-barbershop-75001-paris" style="text-decoration:underline">Réserver sur Planity</a></p>';
+      return;
+    }
+    window.planity = { key: planityKey, primaryColor: '#2F5D45', container: container };
+    ['polyfills', 'app'].forEach(function (n) {
+      var s = document.createElement('script');
+      s.src = 'https://d2skjte8udjqxw.cloudfront.net/widget/production/2/' + n + '.latest.js';
+      s.async = true;
+      document.body.appendChild(s);
+    });
+  })();
+</script>
