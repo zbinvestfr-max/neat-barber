@@ -23,7 +23,7 @@ export interface Props {
 
 const { title, description, bar = 'book', headerCta = true, noindex = false, jsonld, ogType = 'website', barLabel, minimal = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
-const og = await getImage({ src: PHOTOS['facade-large'].src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const og = await getImage({ src: PHOTOS['facade-hd'].src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, SITE_URL).href;
 
 const business = {
