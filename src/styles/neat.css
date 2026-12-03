@@ -341,3 +341,8 @@ a.rating--g:hover strong { text-decoration: underline; }
   .hero--full { height: auto; aspect-ratio: 16 / 9; min-height: 560px; max-height: none; }
   .hero--full .hero__pic img { object-position: 62% 30%; }
 }
+
+/* Logo secondaire collé à « NEAT » (header et footer), même hauteur que les capitales */
+:root { --cap: .8em; }
+.d .mark { display: inline-block; height: var(--cap); width: auto; margin-left: .2em; vertical-align: baseline; fill: currentColor; }
+.logo .d { color: var(--tx); }
