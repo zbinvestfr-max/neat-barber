@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import { SALON, SERVICES } from '../../data/salon';
+const offers = {
+  '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'Prestations NEAT Barber Shop',
+  itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', price: s.price, priceCurrency: 'EUR', itemOffered: { '@type': 'Service', name: s.name, description: s.detail } })),
+};
+---
+<Layout title="Tarifs coupe homme et barbe à Paris 1er · NEAT Barber Shop" description="Coupe homme 35 €, barbe 28 €, coupe + barbe 55 €, rituel Signature 65 €. Les prestations et tarifs du barbier NEAT, rue des Bourdonnais, Paris 1er." jsonld={offers}>
+  <section class="s" style="padding-bottom:36px">
+    <div class="wrap narrow stack-s">
+      <p class="crumbs"><a href="/">Accueil</a> / Prestations</p>
+      <h1 class="d h-l">Prestations et tarifs</h1>
+      <p class="lead">Coupe homme, barbe et soins à Paris 1er. Tous les prix sont TTC, café offert.</p>
+    </div>
+  </section>
+  <section class="s s--light">
+    <div class="wrap narrow stack">
+      <ServiceList headings />
+      <p class="muted" style="font-size:14px">Épilations : consultez la carte complète au moment de réserver.</p>
+      <div class="card stack-s" style="background:#e7e7e9">
+        <h2 style="font-size:16px;font-weight:600">Pas de créneau ?</h2>
+        <p style="font-size:14px;color:var(--ink2)">Passez au salon ou écrivez-nous sur WhatsApp : nous prenons sans rendez-vous selon la place.</p>
+        <a class="link" style="color:var(--green)" href={SALON.whatsappHref} target="_blank" rel="noopener">Écrire sur WhatsApp →</a>
+      </div>
+    </div>
+  </section>
+</Layout>

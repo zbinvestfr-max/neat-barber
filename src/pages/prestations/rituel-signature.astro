@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import { SALON } from '../../data/salon';
+const faq = [
+  ['Faut-il avoir de la barbe ?', "Non. Sans barbe, le temps de barbe est consacré au rasage des contours et au soin du visage."],
+  ["Peut-on l'offrir ?", 'Oui, avec la carte cadeau NEAT, valable sur toutes les prestations.'],
+  ['Quelle différence avec la Complète ?', 'La Complète comprend la coupe et la barbe. La Signature ajoute le shampoing, la serviette chaude et le soin du visage.'],
+];
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: 'Rituel Signature NEAT', provider: { '@id': 'https://neatparis.fr/#salon' }, areaServed: 'Paris 1er', offers: { '@type': 'Offer', price: 65, priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Layout title="Rituel Signature : coupe, barbe et serviette chaude à Paris 1er · NEAT" description="Le rituel Signature NEAT : diagnostic, shampoing, coupe, barbe à la serviette chaude et soin du visage. 1 h, 65 €, à deux pas de Châtelet." jsonld={jsonld} barLabel="Réserver · 65 €">
+  <Photo name="soin-visage" class="ph" style="height:420px;border-radius:0" eager position="50% 40%" sizes="100vw" />
+  <section class="s" style="padding-top:28px">
+    <div class="wrap narrow stack">
+      <p class="crumbs"><a href="/">Accueil</a> / <a href="/prestations">Prestations</a> / Signature</p>
+      <h1 class="d h-l">Le rituel Signature</h1>
+      <p class="lead">Coupe, barbe à la serviette chaude et soin du visage : une heure pour sortir transformé, au cœur de Paris 1er.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <span class="card" style="padding:14px"><span class="muted" style="display:block;font-size:12px">Durée</span><strong style="font-size:18px">1 h</strong></span>
+        <span class="card" style="padding:14px"><span class="muted" style="display:block;font-size:12px">Prix</span><strong style="font-size:18px">65 €</strong></span>
+        <span class="card" style="padding:14px"><span class="muted" style="display:block;font-size:12px">Avis</span><strong style="font-size:18px">{SALON.rating} ★</strong></span>
+      </div>
+      <a class="btn btn--green" href="/booking">Réserver le rituel</a>
+    </div>
+  </section>
+  <section class="s s--light">
+    <div class="wrap narrow stack">
+      <h2 class="d h-s">Le déroulé</h2>
+      <ol class="steps">
+        <li><span class="n">01</span><div><h3>Diagnostic</h3><p>On parle de votre style, de vos habitudes et de ce que vous voulez changer. Café ou thé offert.</p></div></li>
+        <li><span class="n">02</span><div><h3>Shampoing et coupe</h3><p>Dégradé, ciseaux ou les deux, ajustés à la forme de votre visage.</p></div></li>
+        <li><span class="n">03</span><div><h3>Barbe à la serviette chaude</h3><p>Taille, contours nets et serviette chaude pour détendre la peau.</p></div></li>
+        <li><span class="n">04</span><div><h3>Soin du visage et coiffage</h3><p>Exfoliation, hydratation, puis coiffage avec les produits Sapiens.</p></div></li>
+      </ol>
+    </div>
+  </section>
+  <section class="s">
+    <div class="wrap narrow stack">
+      <h2 class="d h-s">Le résultat</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <Photo name="degrade-barbe" style="height:240px" position="50% 25%" sizes="(min-width: 900px) 360px, 50vw" />
+        <Photo name="fade-boucles" style="height:240px" position="50% 35%" sizes="(min-width: 900px) 360px, 50vw" />
+      </div>
+    </div>
+  </section>
+  <section class="s s--light">
+    <div class="wrap narrow stack-s faq">
+      <h2 class="d h-s" style="margin-bottom:10px">Questions sur le rituel</h2>
+      {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+</Layout>
