@@ -79,8 +79,7 @@ export const NAV = [
   { href: '/salon', label: 'Le salon' },
   { href: '/produits', label: 'Produits' },
   { href: '/carte-cadeau', label: 'Carte cadeau' },
-  // Le Mag réapparaît ici dès que les premiers articles sont publiés
-  // { href: '/le-mag', label: 'Le Mag' },
+  { href: '/le-mag', label: 'Le Mag' },
 ];
 
 export const euro = (n: number) => `${n} €`;

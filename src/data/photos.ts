@@ -12,6 +12,7 @@ import interieurLarge from '../assets/photos/1b295a53-image.jpg';
 import vueRivoli from '../assets/photos/1f995de8-image.jpg';
 import rue from '../assets/photos/a38af194-image.jpg';
 import interieur from '../assets/photos/6dd0444c-image.jpg';
+import sapiensPommade from '../assets/produits/pommade-mate.jpg';
 
 export const PHOTOS = {
   'degrade-barbe': { src: degradeBarbe, alt: 'Dégradé et barbe taillée chez NEAT' },
@@ -27,6 +28,7 @@ export const PHOTOS = {
   'vue-rivoli': { src: vueRivoli, alt: 'Vue depuis le salon vers la rue de Rivoli' },
   rue: { src: rue, alt: 'La rue des Bourdonnais devant le salon' },
   interieur: { src: interieur, alt: 'Les fauteuils du salon NEAT' },
+  'sapiens-pommade': { src: sapiensPommade, alt: 'Pommade mate Sapiens' },
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
