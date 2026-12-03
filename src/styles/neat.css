@@ -310,3 +310,12 @@ a.prod:hover .prod__img img { transform: scale(1.03); }
 .prose h3 { font-weight: 600; }
 .prose li { margin-bottom: 6px; }
 .prose ol li::marker { font-weight: 600; color: var(--ink); }
+
+/* Pastilles métro / RER */
+.lines { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.lines__g { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.lines__m, .lines__r, .lines__mode { width: var(--ls); height: var(--ls); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font: 700 calc(var(--ls) * .5)/1 Arial, Helvetica, sans-serif; letter-spacing: -.02em; flex: 0 0 auto; }
+.lines__r { background: #fff; border: calc(var(--ls) * .1) solid; }
+.lines__mode--m { background: #fff; color: #1F2023; border: calc(var(--ls) * .08) solid #1F2023; }
+.lines__mode--rer { width: auto; padding: 0 calc(var(--ls) * .22); border-radius: calc(var(--ls) * .22); background: #fff; color: #1F2023; border: calc(var(--ls) * .08) solid #1F2023; font-size: calc(var(--ls) * .38); }
+.s:not(.s--light) .lines__mode { border-color: #fff; }
