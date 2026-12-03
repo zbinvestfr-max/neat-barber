@@ -24,6 +24,7 @@ import coupeMiLongue from '../assets/photos/coupe-mi-longue.jpg';
 import enseigneNeat from '../assets/photos/enseigne-neat.jpg';
 import barbeServiette from '../assets/photos/barbe-serviette.jpg';
 import facadeHd from '../assets/photos/facade-hd.jpg';
+import devantureTerrasse from '../assets/photos/devanture-terrasse.jpg';
 import sapiensPommade from '../assets/produits/pommade-mate.jpg';
 
 export const PHOTOS = {
@@ -53,6 +54,7 @@ export const PHOTOS = {
   'enseigne-neat': { src: enseigneNeat, alt: "Panneau NEAT : c'est toi, en mieux" },
   'barbe-serviette': { src: barbeServiette, alt: "Barbe à la serviette chaude chez NEAT" },
   'facade-hd': { src: facadeHd, alt: 'La façade du salon NEAT, 18 rue des Bourdonnais, Paris 1er' },
+  'devanture-terrasse': { src: devantureTerrasse, alt: 'La devanture NEAT et sa terrasse, 18 rue des Bourdonnais, Paris 1er' },
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
