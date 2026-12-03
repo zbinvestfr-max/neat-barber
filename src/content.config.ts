@@ -18,6 +18,8 @@ const mag = defineCollection({
     readingTime: z.number().default(4),
     photo: z.string().default('fade-boucles'),
     photoAlt: z.string().optional(),
+    /** Cadrage de la photo (ex. « 50% 0% » pour garder le haut) */
+    photoPosition: z.string().default('50% 40%'),
     draft: z.boolean().default(false),
     service: z.string().optional(),
     /** Questions fréquentes affichées en bas de l'article et envoyées à Google (FAQPage) */
