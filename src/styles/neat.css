@@ -346,3 +346,14 @@ a.rating--g:hover strong { text-decoration: underline; }
 :root { --cap: .8em; }
 .d .mark { display: inline-block; height: var(--cap); width: auto; margin-left: .2em; vertical-align: baseline; fill: currentColor; }
 .logo .d { color: var(--tx); }
+
+/* Hero ordi v3 : la façade tient toujours entière dans le premier écran */
+@media (min-width: 900px) {
+  .hero--full { aspect-ratio: auto; height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 540px; max-height: none; background: var(--deep); }
+  .hero--full .hero__pic img { object-fit: contain; object-position: right center; }
+  .hero--full .hero__shade { background: linear-gradient(90deg, var(--deep) 0%, var(--deep) 30%, rgba(31,32,35,.55) 44%, rgba(31,32,35,0) 58%); }
+}
+/* Écran plus « carré » que la photo : on remplit la largeur, la hauteur reste entière */
+@media (min-width: 900px) and (max-aspect-ratio: 8/5) {
+  .hero--full .hero__pic img { object-fit: cover; object-position: 62% center; }
+}
