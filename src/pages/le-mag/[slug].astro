@@ -2,34 +2,84 @@
 import Layout from '../../layouts/Layout.astro';
 import Photo from '../../components/Photo.astro';
 import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import { getPublishedArticles } from '../../data/mag';
+import { PHOTOS } from '../../data/photos';
 import { SITE_URL } from '../../data/salon';
 export async function getStaticPaths() {
   const articles = await getPublishedArticles();
-  return articles.map((a) => ({ params: { slug: a.id }, props: { a, others: articles.filter((o) => o.id !== a.id).slice(0, 2) } }));
+  return articles.map((a) => ({ params: { slug: a.id }, props: { a, others: articles.filter((o) => o.id !== a.id && o.data.category === a.data.category).concat(articles.filter((o) => o.id !== a.id && o.data.category !== a.data.category)).slice(0, 3) } }));
 }
 const { a, others } = Astro.props;
 const { Content } = await render(a);
-const date = a.data.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.data.title, description: a.data.description, datePublished: a.data.date.toISOString(), author: { '@type': 'Organization', name: 'NEAT Barber Shop' }, publisher: { '@id': `${SITE_URL}/#salon` }, mainEntityOfPage: `${SITE_URL}/le-mag/${a.id}` };
+const d = a.data;
+const url = `${SITE_URL}/le-mag/${a.id}`;
+const date = d.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const photo = PHOTOS[d.photo as keyof typeof PHOTOS] ?? PHOTOS['fade-boucles'];
+const img = await getImage({ src: photo.src, width: 1200, format: 'jpg' });
+const jsonld: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    image: new URL(img.src, SITE_URL).href,
+    datePublished: d.date.toISOString(),
+    dateModified: d.date.toISOString(),
+    inLanguage: 'fr-FR',
+    articleSection: d.category,
+    author: { '@type': 'Organization', name: 'NEAT Barber Shop', url: SITE_URL },
+    publisher: { '@id': `${SITE_URL}/#salon` },
+    mainEntityOfPage: url,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Le Mag', item: SITE_URL + '/le-mag' },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+if (d.faq.length) {
+  jsonld.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
 ---
-<Layout title={`${a.data.title} · Le Mag NEAT`} description={a.data.description} jsonld={jsonld} ogType="article" barLabel="Réserver ma coupe">
+<Layout title={`${d.seoTitle ?? d.title}`} description={d.description} jsonld={jsonld} ogType="article" barLabel="Réserver ma coupe">
   <article>
     <section class="s" style="padding:28px 0 24px">
       <div class="wrap narrow stack-s">
-        <p class="crumbs"><a href="/">Accueil</a> / <a href="/le-mag">Le Mag</a> / {a.data.category}</p>
-        <h1 class="d h-m">{a.data.title}</h1>
-        <p class="muted" style="font-size:13px">Par l'équipe NEAT · {date} · {a.data.readingTime} min de lecture</p>
+        <p class="crumbs"><a href="/">Accueil</a> / <a href="/le-mag">Le Mag</a> / {d.category}</p>
+        <h1 class="d h-m">{d.title}</h1>
+        <p class="muted" style="font-size:13px">Par l'équipe NEAT · <time datetime={d.date.toISOString()}>{date}</time> · {d.readingTime} min de lecture</p>
       </div>
     </section>
-    <div class="wrap narrow"><Photo name={a.data.photo as any} style="height:280px" eager /></div>
+    <div class="wrap narrow"><Photo name={d.photo as any} alt={d.photoAlt} style="height:clamp(240px,42vw,420px)" eager sizes="(min-width: 800px) 760px, 100vw" /></div>
     <section class="s s--light" style="margin-top:-140px;padding-top:170px">
       <div class="wrap narrow prose"><Content /></div>
+      {d.faq.length > 0 && (
+        <div class="wrap narrow" style="margin-top:12px">
+          <h2 class="d h-s" style="margin-bottom:12px">Questions fréquentes</h2>
+          <div class="faq">
+            {d.faq.map((f) => (
+              <details>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
       <div class="wrap narrow" style="margin-top:28px">
         <div class="card stack-s" style="background:var(--bg);color:var(--tx)">
-          <p style="font-weight:600">Vous hésitez ? Votre barbier tranche avec vous.</p>
-          <p class="muted" style="font-size:14px">Chaque coupe NEAT commence par un diagnostic.</p>
-          <a class="btn btn--green" href="/booking">Réserver une coupe</a>
+          <p style="font-weight:600">Tu hésites ? Ton barbier tranche avec toi.</p>
+          <p class="muted" style="font-size:14px">Chaque coupe NEAT commence par un diagnostic. 18 rue des Bourdonnais, Paris 1er · 7j/7, 10h – 20h.</p>
+          <a class="btn btn--green" href="/booking">Réserver ma coupe</a>
         </div>
       </div>
     </section>
