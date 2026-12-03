@@ -86,6 +86,20 @@ const extra = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 
     <!-- Consentement cookies (Google Consent Mode + chargement différé GTM) -->
     <script is:inline src="/js/consent.js"></script>
+    <script is:inline>
+      // Logo secondaire : même hauteur que les capitales de « NEAT », quelle que soit la police chargée
+      (function () {
+        function fit() {
+          var el = document.querySelector('.logo .d');
+          if (!el) return;
+          var cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d');
+          c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+          var r = c.measureText('NEAT').actualBoundingBoxAscent / parseFloat(cs.fontSize);
+          if (r > 0.5 && r < 1) document.documentElement.style.setProperty('--cap', r.toFixed(3) + 'em');
+        }
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else addEventListener('load', fit);
+      })();
+    </script>
 
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
     {extra.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
