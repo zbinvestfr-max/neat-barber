@@ -335,3 +335,9 @@ a.rating--g:hover strong { text-decoration: underline; }
 .gift-s__mark { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); pointer-events: none; }
 .gift-s .wrap { position: relative; }
 .end-mark { display: flex; justify-content: center; color: var(--green); margin: 32px 0 0; }
+
+/* Hero ordi : la photo garde ses proportions (plus de coupe en bas sur les écrans larges) */
+@media (min-width: 900px) {
+  .hero--full { height: auto; aspect-ratio: 16 / 9; min-height: 560px; max-height: none; }
+  .hero--full .hero__pic img { object-position: 62% 30%; }
+}
