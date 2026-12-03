@@ -1,29 +1,116 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ServiceList from '../../components/ServiceList.astro';
+import Photo from '../../components/Photo.astro';
 import { SALON, SERVICES } from '../../data/salon';
-const offers = {
-  '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'Prestations NEAT Barber Shop',
-  itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', price: s.price, priceCurrency: 'EUR', itemOffered: { '@type': 'Service', name: s.name, description: s.detail } })),
-};
+
+const faq = [
+  { q: 'Combien coûte une coupe homme chez NEAT ?', a: "La coupe (Classic NEAT) coûte 35 €, ou 38 € avec le shampoing. La taille de barbe est à 28 €, la coupe et la barbe à 55 € (60 € avec le shampoing) et le rituel Signature à 65 €. Tous les prix sont TTC et affichés à l'avance, sans supplément pour un dégradé." },
+  { q: 'Le dégradé est-il compris dans le prix de la coupe ?', a: "Oui. Dégradé bas, mi, haut, à blanc, taper ou burst fade : tout est compris dans la Classic NEAT, au même prix qu'une coupe aux ciseaux." },
+  { q: 'Faut-il réserver pour une coupe ?', a: "C'est conseillé pour être sûr d'avoir ton créneau, surtout le soir et le week-end. La réservation en ligne prend 30 secondes. On prend aussi sans rendez-vous selon la place : passe au salon ou écris-nous sur WhatsApp." },
+  { q: 'Combien de temps dure une coupe homme ?', a: "Compte 30 minutes pour une coupe ou une barbe, et 1 heure pour la coupe avec la barbe ou le rituel Signature." },
+  { q: 'Peut-on choisir son barbier ?', a: "Oui, au moment de réserver en ligne, à l'étape « Avec qui ? ». Tu peux aussi choisir « sans préférence » pour avoir le premier créneau disponible." },
+  { q: 'Coupez-vous les cheveux bouclés, frisés et afro ?', a: "Oui, toutes les textures : cheveux raides, ondulés, bouclés, frisés et crépus, courts ou longs. Chaque coupe commence par un diagnostic pour comprendre comment tes cheveux se comportent." },
+  { q: 'Que comprend la taille de barbe ?', a: "La Barbe NEAT comprend la taille, les contours, la serviette chaude puis froide et un soin du visage avec exfoliant. Compte 30 minutes." },
+];
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'Prestations NEAT Barber Shop',
+    itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', price: s.price, priceCurrency: 'EUR', itemOffered: { '@type': 'Service', name: s.name, description: `${s.detail} · ${s.duration}`, provider: { '@id': 'https://neatparis.fr/#salon' } } })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
 ---
-<Layout title="Tarifs coupe homme et barbe à Paris 1er · NEAT Barber Shop" description="Coupe homme 35 €, barbe 28 €, coupe + barbe 55 €, rituel Signature 65 €. Les prestations et tarifs du barbier NEAT, rue des Bourdonnais, Paris 1er." jsonld={offers}>
+<Layout title="Tarifs coupe homme et barbe à Paris 1er · NEAT" description="Coupe homme 35 €, barbe 28 €, coupe + barbe 55 €, rituel Signature 65 €. Dégradé compris. Le barbier NEAT, à deux pas de Châtelet, Paris 1er." jsonld={jsonld}>
   <section class="s" style="padding-bottom:36px">
     <div class="wrap narrow stack-s">
       <p class="crumbs"><a href="/">Accueil</a> / Prestations</p>
       <h1 class="d h-l">Prestations et tarifs</h1>
-      <p class="lead">Coupe homme, barbe et soins à Paris 1er. Tous les prix sont TTC, café offert.</p>
+      <p class="lead">Coupe homme, dégradé, barbe et soins, au cœur de Paris 1er. Des prix clairs, affichés à l'avance, sans supplément : ce que tu vois, c'est ce que tu paies. Et le café est offert.</p>
     </div>
   </section>
+
   <section class="s s--light">
     <div class="wrap cols2">
       <ServiceList headings />
-      <p class="muted" style="font-size:14px">Épilations : consultez la carte complète au moment de réserver.</p>
+      <p class="muted" style="font-size:14px">Épilations : consulte la carte complète au moment de réserver.</p>
       <div class="card stack-s" style="background:#e7e7e9">
         <h2 style="font-size:16px;font-weight:600">Pas de créneau ?</h2>
-        <p style="font-size:14px;color:var(--ink2)">Passez au salon ou écrivez-nous sur WhatsApp : nous prenons sans rendez-vous selon la place.</p>
+        <p style="font-size:14px;color:var(--ink2)">Passe au salon ou écris-nous sur WhatsApp : on prend sans rendez-vous selon la place.</p>
         <a class="link" style="color:var(--green)" href={SALON.whatsappHref} target="_blank" rel="noopener">Écrire sur WhatsApp →</a>
       </div>
     </div>
   </section>
+
+  <section class="s">
+    <div class="wrap narrow stack">
+      <p class="ey">Le détail</p>
+      <h2 class="d h-m">Ce qu'on fait pour toi</h2>
+
+      <div class="svc">
+        <h3>La coupe homme · Classic NEAT, 35 €</h3>
+        <p>Une coupe sur mesure, pensée pour ta tête et pour ta vie. Dégradé bas, mi ou haut, à blanc ou en gardant de la longueur, <a href="/le-mag/taper-burst-low-fade">taper, burst ou low fade</a>, coupe aux ciseaux, french crop, mulet moderne ou buzz cut : on fait toutes sortes de coupes, au même prix. On finit par les contours, le coiffage et un conseil pour refaire le geste chez toi. Avec le shampoing, c'est la Classic NEAT #2 à 38 €.</p>
+        <p>Tu hésites entre plusieurs styles ? Jette un œil à <a href="/le-mag/degrade-homme">notre guide du dégradé homme</a> et aux <a href="/le-mag/coupe-homme-tendance-2026">tendances coupe homme 2026</a>, ou laisse ton barbier te conseiller.</p>
+      </div>
+
+      <div class="svc">
+        <h3>La barbe · Barbe NEAT, 28 €</h3>
+        <p>Taille à la longueur que tu veux, contours nets à la tondeuse et au rasoir, dégradé de barbe pour la relier à ta coupe. On termine par la serviette chaude, puis froide pour refermer la peau, et un soin du visage avec exfoliant. Une barbe nette, une peau qui respire, 30 minutes chrono. Pour l'entretenir entre deux visites, on t'a fait <a href="/le-mag/entretenir-tailler-sa-barbe">un guide pour tailler sa barbe</a>.</p>
+      </div>
+
+      <div class="svc">
+        <h3>Coupe et barbe · Complète NEAT, 55 €</h3>
+        <p>Les deux en une heure, travaillés ensemble pour que la coupe et la barbe forment un seul style : le dégradé des cheveux se prolonge dans celui de la barbe, sans cassure. C'est la formule préférée de nos habitués. Avec le shampoing, c'est 60 €.</p>
+      </div>
+
+      <div class="svc">
+        <h3>Le rituel · Signature NEAT, 65 €</h3>
+        <p>L'expérience complète : diagnostic, shampoing, coupe, barbe à la serviette chaude et froide, soin du visage avec exfoliant, puis coiffage avec les produits Sapiens. Une heure pour décrocher et ressortir transformé. <a href="/prestations/rituel-signature">Tout le déroulé du rituel Signature</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s s--light">
+    <div class="wrap grid2">
+      <div class="stack">
+        <p class="ey">Ta visite</p>
+        <h2 class="d h-m">Comment ça se passe</h2>
+        <ol class="steps">
+          <li><span class="n">01</span><div><h3>On t'accueille</h3><p>Café, thé ou boisson offerte. Tu poses ton sac, tu souffles.</p></div></li>
+          <li><span class="n">02</span><div><h3>Le diagnostic</h3><p>Ton barbier regarde ta tête, tes épis, la façon dont tes cheveux poussent, et te demande comment tu te coiffes le matin. On se met d'accord avant de prendre la tondeuse.</p></div></li>
+          <li><span class="n">03</span><div><h3>La coupe</h3><p>Tondeuse, ciseaux, rasoir : chaque geste au bon endroit, sans se presser.</p></div></li>
+          <li><span class="n">04</span><div><h3>La finition</h3><p>Contours, coiffage et conseils produits pour que ta coupe tienne jusqu'au prochain passage.</p></div></li>
+        </ol>
+      </div>
+      <Photo name="fade-tondeuse" style="height:380px" sizes="(min-width: 900px) 540px, 100vw" />
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap narrow stack">
+      <p class="ey">Questions fréquentes</p>
+      <h2 class="d h-m">Tarifs et rendez-vous</h2>
+      <div class="faq">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <a class="btn btn--green" href="/booking" style="align-self:flex-start">Réserver en 30 secondes</a>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .svc { display: flex; flex-direction: column; gap: 10px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .svc h3 { font-size: 19px; font-weight: 600; color: var(--tx); }
+  .svc p { color: var(--tx2); line-height: 1.7; }
+  .svc a { color: var(--green-l); text-decoration: underline; }
+  .faq p { color: var(--tx2); margin-top: 10px; line-height: 1.6; }
+</style>
