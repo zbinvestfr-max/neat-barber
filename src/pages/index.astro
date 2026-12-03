@@ -94,6 +94,24 @@ const articles = (await getPublishedArticles()).slice(0, 2);
       <div style="display:flex;align-items:baseline;gap:12px"><span class="d" style="font-size:76px">{SALON.rating}</span><span class="muted">sur 5 · {SALON.reviewsLabel}</span></div>
       <!-- Avis Google en direct (widget Coucou), chargé après accord cookies. Les 2 avis ci-dessous restent en secours. -->
       <div class="reviews-live" id="neat-emr-mount" aria-live="polite"></div>
+      <script is:inline>
+        // Le widget Coucou affiche son propre titre (en noir, illisible sur fond foncé) : on le masque.
+        (function () {
+          var tries = 0;
+          var t = setInterval(function () {
+            var w = document.querySelector('#neat-emr-mount emr-simple-carousel');
+            var sr = w && w.shadowRoot;
+            if (sr && sr.querySelector('.title') && !sr.getElementById('neat-emr-style')) {
+              var st = document.createElement('style');
+              st.id = 'neat-emr-style';
+              st.textContent = '.title,.subtitle{display:none!important}';
+              sr.appendChild(st);
+              clearInterval(t);
+            }
+            if (++tries > 60) clearInterval(t);
+          }, 500);
+        })();
+      </script>
       <div class="grid2 reviews-fallback" style="align-items:stretch">
         {REVIEWS.map((r) => (
           <figure class="card quote">
@@ -107,9 +125,9 @@ const articles = (await getPublishedArticles()).slice(0, 2);
     </div>
   </section>
 
-  <section class="s s--card">
+  <section class="s s--light">
     <div class="wrap grid2">
-      <Photo name="interieur-large" style="height:260px" position="50% 50%" />
+      <Photo name="salon-fauteuils" style="height:260px" position="50% 50%" />
       <div class="stack">
         <p class="ey">Le salon</p>
         <h2 class="d h-m">À deux pas de Châtelet</h2>
@@ -121,7 +139,7 @@ const articles = (await getPublishedArticles()).slice(0, 2);
     </div>
   </section>
 
-  <section class="s s--light">
+  <section class="s s--card">
     <div class="wrap stack">
       <p class="ey">Au salon</p>
       <h2 class="d h-m">Les produits Sapiens</h2>
