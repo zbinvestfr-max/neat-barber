@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import { getPublishedArticles } from '../../data/mag';
+const articles = await getPublishedArticles();
+const [first, ...rest] = articles;
+---
+<Layout title="Le Mag : conseils de barbier · NEAT Paris" description="Coupe, barbe, produits, quartier : les conseils des barbiers NEAT à Paris 1er." noindex={articles.length === 0}>
+  <section class="s">
+    <div class="wrap narrow stack">
+      <h1 class="d h-xl">Le Mag</h1>
+      <p class="lead">Conseils de barbier, tendances et coulisses du salon.</p>
+      {articles.length === 0 && <p class="muted">Les premiers articles arrivent très bientôt.</p>}
+      {first && (
+        <a href={`/le-mag/${first.id}`} class="stack-s">
+          <Photo name={first.data.photo as any} style="height:260px" />
+          <p class="ey">{first.data.category} · {first.data.readingTime} min de lecture</p>
+          <h2 style="font-size:22px;font-weight:600;line-height:1.25">{first.data.title}</h2>
+          <p class="muted" style="font-size:14px">{first.data.description}</p>
+        </a>
+      )}
+      {rest.map((a) => (
+        <a href={`/le-mag/${a.id}`} style="display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)">
+          <Photo name={a.data.photo as any} style="flex:0 0 96px;height:80px;border-radius:10px" sizes="96px" />
+          <div><p class="muted" style="font-size:10px;letter-spacing:.16em;text-transform:uppercase">{a.data.category}</p><h2 style="font-size:15px;font-weight:600;line-height:1.35">{a.data.title}</h2></div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
