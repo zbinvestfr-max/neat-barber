@@ -7,7 +7,7 @@ date: 2026-12-03
 order: 2
 readingTime: 8
 photo: coupe-frange
-photoAlt: "Client NEAT avec un dégradé et des cheveux texturés devant le salon à Paris 1er"
+photoAlt: "Taper fade et cheveux texturés, une des coupes tendance 2026 chez NEAT"
 service: Classic NEAT #1
 faq:
   - q: "Quelle est la coupe homme la plus tendance en 2026 ?"

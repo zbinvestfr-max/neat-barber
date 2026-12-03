@@ -7,7 +7,7 @@ date: 2026-12-03
 order: 3
 readingTime: 6
 photo: degrade-nuque
-photoAlt: "Dégradé homme réalisé au salon NEAT à Paris 1er"
+photoAlt: "Dégradé homme vu de profil, réalisé au salon NEAT à Paris 1er"
 service: Classic NEAT #1
 faq:
   - q: "Dégradé et fade, c'est la même chose ?"
