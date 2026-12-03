@@ -204,6 +204,8 @@ body.has-bbar { padding-bottom: 88px; }
 /* Footer */
 .footer { background: var(--deep); padding: 48px 0 40px; color: var(--tx2); font-size: 14px; }
 .footer .d { font-size: 48px; color: var(--tx); }
+.footer__tag { font-size: 14px; color: var(--tx2); margin-top: 6px; }
+.footer__tag span { color: var(--green-l); font-weight: 600; }
 .footer__grid { display: grid; gap: 24px; margin-top: 16px; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 10px 18px; color: var(--tx); font-weight: 500; }
 .footer__legal { margin-top: 28px; font-size: 12px; color: var(--mu); display: flex; flex-wrap: wrap; gap: 8px 16px; }
@@ -332,6 +334,7 @@ a.rating--g:hover strong { text-decoration: underline; }
 /* Logo secondaire */
 .footer__brand { display: flex; align-items: center; gap: 14px; }
 .gift-s { position: relative; overflow: hidden; }
+.manifesto__mark { position: absolute; right: -40px; top: 50%; transform: translateY(-50%); pointer-events: none; }
 .gift-s__mark { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); pointer-events: none; }
 .gift-s .wrap { position: relative; }
 .end-mark { display: flex; justify-content: center; color: var(--green); margin: 32px 0 0; }
