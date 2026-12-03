@@ -357,3 +357,8 @@ a.rating--g:hover strong { text-decoration: underline; }
 @media (min-width: 900px) and (max-aspect-ratio: 8/5) {
   .hero--full .hero__pic img { object-fit: cover; object-position: 62% center; }
 }
+
+/* Avis Google en direct (Coucou) : remplace les avis fixes dès qu'il est chargé */
+.reviews-live:empty { display: none; }
+.reviews-live:not(:empty) + .reviews-fallback { display: none; }
+.reviews-live { min-height: 0; }
