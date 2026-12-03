@@ -13,9 +13,10 @@ const jsonld = [
 ];
 ---
 <Layout title="Rituel Signature : coupe, barbe et serviette chaude à Paris 1er · NEAT" description="Le rituel Signature NEAT : diagnostic, shampoing, coupe, barbe à la serviette chaude et soin du visage. 1 h, 65 €, à deux pas de Châtelet." jsonld={jsonld} barLabel="Réserver · 65 €">
-  <Photo name="soin-visage" class="ph" style="height:420px;border-radius:0" eager position="50% 40%" sizes="100vw" />
-  <section class="s" style="padding-top:28px">
-    <div class="wrap narrow stack">
+  <section class="hero hero--page">
+    <div class="wrap grid2" style="padding-left:0;padding-right:0">
+    <Photo name="soin-visage" class="ph hero__img" eager position="50% 12%" sizes="(min-width: 900px) 540px, 100vw" />
+    <div class="hero__txt wrap stack">
       <p class="crumbs"><a href="/">Accueil</a> / <a href="/prestations">Prestations</a> / Signature</p>
       <h1 class="d h-l">Le rituel Signature</h1>
       <p class="lead">Coupe, barbe à la serviette chaude et soin du visage : une heure pour sortir transformé, au cœur de Paris 1er.</p>
@@ -25,6 +26,7 @@ const jsonld = [
         <span class="card" style="padding:14px"><span class="muted" style="display:block;font-size:12px">Avis</span><strong style="font-size:18px">{SALON.rating} ★</strong></span>
       </div>
       <a class="btn btn--green" href="/booking">Réserver le rituel</a>
+    </div>
     </div>
   </section>
   <section class="s s--light">
