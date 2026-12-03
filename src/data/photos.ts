@@ -51,7 +51,7 @@ export const PHOTOS = {
   'terrasse-rue': { src: terrasseRue, alt: "La terrasse devant le salon NEAT, vue vers la rue de Rivoli" },
   'coupe-frange': { src: coupeFrange, alt: "Taper fade avec cheveux texturés, coupe tendance 2026 chez NEAT" },
   'coupe-mi-longue': { src: coupeMiLongue, alt: "Coupe homme mi-longue réalisée chez NEAT" },
-  'enseigne-neat': { src: enseigneNeat, alt: "Panneau NEAT : c'est toi, en mieux" },
+  'enseigne-neat': { src: enseigneNeat, alt: "Enseigne du salon NEAT" },
   'barbe-serviette': { src: barbeServiette, alt: "Barbe à la serviette chaude chez NEAT" },
   'facade-hd': { src: facadeHd, alt: 'La façade du salon NEAT, 18 rue des Bourdonnais, Paris 1er' },
   'devanture-terrasse': { src: devantureTerrasse, alt: 'La devanture NEAT et sa terrasse, 18 rue des Bourdonnais, Paris 1er' },
