@@ -7,6 +7,7 @@ date: 2026-12-03
 order: 8
 readingTime: 6
 photo: devanture-terrasse
+photoPosition: "50% 0%"
 photoAlt: "La devanture du barbershop NEAT et sa terrasse, rue des Bourdonnais à Paris 1er"
 faq:
   - q: "Comment trouver un bon barbier à Paris ?"
