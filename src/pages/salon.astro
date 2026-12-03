@@ -4,43 +4,77 @@ import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import Lines from '../components/Lines.astro';
 import { SALON } from '../data/salon';
+
+const faq = [
+  { q: 'Où se trouve le salon NEAT ?', a: "Au 18 rue des Bourdonnais, 75001 Paris, à 25 mètres de la rue de Rivoli. C'est en plein cœur du 1er arrondissement, entre Châtelet, le Louvre, les Halles et le Pont Neuf." },
+  { q: 'Quelles sont les stations de métro les plus proches ?', a: "Châtelet (métro 1, 4, 7, 11, 14 et RER A, B, D), Pont Neuf (métro 7) et Louvre-Rivoli (métro 1). Le salon est à quelques minutes à pied de chacune." },
+  { q: 'Le salon est-il ouvert le dimanche ?', a: "Oui, NEAT est ouvert 7 jours sur 7, de 10 h à 20 h, dimanche compris." },
+  { q: 'Peut-on venir sans rendez-vous ?', a: "Oui, selon la place disponible. Pour être sûr d'avoir un créneau, réserve en ligne en 30 secondes ou écris-nous sur WhatsApp avant de passer." },
+  { q: 'Le café est-il vraiment offert ?', a: "Oui : café, thé et boissons sont offerts à chaque visite." },
+];
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
-<Layout title="Barbier Paris 1er, entre Châtelet et le Pont Neuf · NEAT" description="NEAT, 18 rue des Bourdonnais, Paris 1er : à deux pas de Châtelet, du Pont Neuf et du Louvre. Ouvert 7j/7 de 10h à 20h, avec ou sans rendez-vous.">
+<Layout title="Barbier Paris 1er, entre Châtelet et le Pont Neuf · NEAT" description="NEAT, barbershop au 18 rue des Bourdonnais, Paris 1er : à deux pas de Châtelet, du Louvre et du Pont Neuf. Ouvert 7j/7 de 10h à 20h, café offert." jsonld={jsonld}>
   <section class="hero hero--page">
     <div class="wrap grid2" style="padding-left:0;padding-right:0">
-    <Photo name="interieur-large" class="ph hero__img" eager sizes="(min-width: 900px) 540px, 100vw" />
+    <Photo name="facade-hd" class="ph hero__img" eager position="60% 40%" sizes="(min-width: 900px) 540px, 100vw" />
     <div class="hero__txt wrap stack">
       <p class="crumbs"><a href="/">Accueil</a> / Le salon</p>
       <h1 class="d h-l">Barbier à Paris 1er, entre Châtelet et le Pont Neuf</h1>
-      <p class="lead">NEAT vous reçoit au {SALON.street}, à quelques mètres de la rue de Rivoli. Avec ou sans rendez-vous selon la place, café, thé et boissons offerts.</p>
+      <p class="lead">NEAT t'accueille au {SALON.street}, à 25 mètres de la rue de Rivoli. Ouvert tous les jours de 10 h à 20 h, avec ou sans rendez-vous selon la place. Café, thé et boissons offerts.</p>
+      <a class="btn btn--green" href="/booking" style="align-self:flex-start">Réserver mon créneau</a>
     </div>
     </div>
   </section>
+
   <section class="s s--light">
+    <div class="wrap narrow stack">
+      <p class="ey">Ready for NEAT ?</p>
+      <h2 class="d h-m">Ton barbershop au cœur du 1er</h2>
+      <div class="prose-s">
+        <p>NEAT, c'est un barbershop pensé comme un sanctuaire, en plein centre de Paris. Une rue calme et élégante, à deux pas de l'agitation de Rivoli et de Châtelet, où l'on vient pour une coupe et où l'on reste pour le moment.</p>
+        <h3>Une ambiance qui fait la différence</h3>
+        <p>Le salon se distingue par son atmosphère sobre, élégante et chaleureuse. Gris, noir, plantes vertes, lumière nette : tout est fait pour que tu te sentes bien dès que tu passes la porte. On t'offre un café ou un thé, la musique tourne, on discute ou on te laisse souffler. Chaque visite doit être un vrai moment de détente, pas une coupe à la chaîne.</p>
+        <h3>Des barbiers expérimentés</h3>
+        <p>Notre équipe maîtrise toutes les coupes : dégradés à blanc ou plus doux, taper, burst fade, coupes aux ciseaux, cheveux longs, boucles et cheveux afro, barbe à la serviette chaude. Chaque coupe commence par un diagnostic, parce que la bonne coupe est celle qui va à ta tête, pas celle de la photo. <a href="/equipe">Découvre l'équipe</a>.</p>
+        <h3>C'est toi, en mieux</h3>
+        <p>C'est notre devise, affichée au salon. Tu ressors net, avec les bons conseils pour garder ta coupe et les <a href="/produits">produits Sapiens</a> qu'on utilise au fauteuil, si tu veux refaire le geste chez toi. Le détail de toutes les prestations et de leurs prix est sur <a href="/prestations">la carte</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
     <div class="wrap grid2" style="align-items:start">
-      <div class="card stack">
-        <div style="display:flex;gap:12px"><Icon name="pin" color="#2F5D45" /><div><p style="font-weight:600">{SALON.street}, {SALON.postalCode} {SALON.city}</p><a class="link" style="color:var(--green)" href={SALON.mapsHref} target="_blank" rel="noopener">Ouvrir dans Maps</a></div></div>
-        <div style="display:flex;gap:12px"><Icon name="clock" color="#2F5D45" /><p style="font-weight:600">{SALON.hoursDisplay}</p></div>
-        <div style="display:flex;gap:12px"><Icon name="phone" color="#2F5D45" /><div><a style="font-weight:600" href={SALON.phoneHref}>{SALON.phoneDisplay}</a><p class="muted" style="font-size:14px">WhatsApp : {SALON.whatsappDisplay}</p></div></div>
+      <div class="card stack" style="background:var(--card)">
+        <h2 class="d h-s">Infos pratiques</h2>
+        <div style="display:flex;gap:12px"><Icon name="pin" color="#8DB79A" /><div><p style="font-weight:600">{SALON.street}, {SALON.postalCode} {SALON.city}</p><a class="link" href={SALON.mapsHref} target="_blank" rel="noopener">Ouvrir dans Maps</a></div></div>
+        <div style="display:flex;gap:12px"><Icon name="clock" color="#8DB79A" /><div><p style="font-weight:600">{SALON.hoursDisplay}</p><p class="muted" style="font-size:14px">Dimanche compris</p></div></div>
+        <div style="display:flex;gap:12px"><Icon name="phone" color="#8DB79A" /><div><a style="font-weight:600" href={SALON.phoneHref}>{SALON.phoneDisplay}</a><p class="muted" style="font-size:14px">WhatsApp : {SALON.whatsappDisplay}</p></div></div>
         <div class="btn-row" style="flex-direction:row"><a class="btn btn--ghost" style="flex:1" href={SALON.phoneHref}>Appeler</a><a class="btn btn--ghost" style="flex:1" href={SALON.whatsappHref} target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
       <div class="stack">
-      <h2 class="d h-s">Venir au salon</h2>
-      <Photo name="rue" style="height:200px" />
-      <div class="stack-s">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><Lines metro={['1', '4', '7', '11', '14']} rer={['A', 'B', 'D']} size={28} /><span class="muted" style="font-size:13px">Châtelet</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:center"><Lines metro={['7']} size={28} /><span class="muted" style="font-size:13px">Pont Neuf</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:center"><Lines metro={['1']} size={28} /><span class="muted" style="font-size:13px">Louvre – Rivoli</span></div>
-      </div>
-      <p style="font-size:14px;color:var(--ink2)">Le salon est à quelques minutes à pied de ces trois stations, du Louvre, de la Samaritaine et des Halles.</p>
+        <h2 class="d h-s">Venir au salon</h2>
+        <div class="stack-s">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><Lines metro={['1', '4', '7', '11', '14']} rer={['A', 'B', 'D']} size={28} /><span class="muted" style="font-size:13px">Châtelet</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><Lines metro={['7']} size={28} /><span class="muted" style="font-size:13px">Pont Neuf</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><Lines metro={['1']} size={28} /><span class="muted" style="font-size:13px">Louvre – Rivoli</span></div>
+        </div>
+        <div class="prose-s prose-s--dark">
+          <p><strong>Depuis Châtelet</strong>, le plus grand nœud de métro et de RER de Paris, le salon est à quelques minutes à pied en longeant la rue de Rivoli vers le Louvre. <strong>Depuis Pont Neuf ou Louvre-Rivoli</strong>, c'est encore plus court.</p>
+          <p>Tu es à deux pas de la <strong>Samaritaine</strong>, du <strong>Louvre</strong>, du <strong>Forum des Halles</strong> et des quais de Seine. Pratique pour caser une coupe entre deux rendez-vous, avant un dîner ou pendant une session shopping. On t'a même fait <a href="/le-mag/chatelet-rivoli-pont-neuf">un guide de nos adresses préférées du quartier</a>.</p>
+        </div>
       </div>
     </div>
   </section>
-  <section class="s">
+
+  <section class="s s--light">
     <div class="wrap stack">
       <h2 class="d h-s">L'ambiance</h2>
       <div class="gal">
-        <Photo name="facade" style="height:200px" sizes="(min-width: 900px) 260px, 50vw" />
+        <Photo name="devanture-terrasse" style="height:200px" position="50% 0%" sizes="(min-width: 900px) 260px, 50vw" />
         <Photo name="capes" style="height:200px" sizes="(min-width: 900px) 260px, 50vw" />
         <Photo name="interieur" style="height:200px" sizes="(min-width: 900px) 260px, 50vw" />
         <Photo name="vue-rivoli" style="height:200px" sizes="(min-width: 900px) 260px, 50vw" />
@@ -51,8 +85,31 @@ import { SALON } from '../data/salon';
       </div>
     </div>
   </section>
+
+  <section class="s">
+    <div class="wrap narrow stack">
+      <p class="ey">Questions fréquentes</p>
+      <h2 class="d h-m">Venir chez NEAT</h2>
+      <div class="faq">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <a class="btn btn--green" href="/booking" style="align-self:flex-start">Réserver en 30 secondes</a>
+    </div>
+  </section>
 </Layout>
 <style>
   .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   @media (min-width: 900px) { .gal { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .prose-s { display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.75; color: var(--ink2); }
+  .prose-s h3 { font-size: 19px; font-weight: 600; color: var(--ink); margin-top: 10px; }
+  .prose-s a { color: var(--green); text-decoration: underline; }
+  .prose-s--dark { color: var(--tx2); font-size: 15px; }
+  .prose-s--dark strong { color: var(--tx); }
+  .prose-s--dark a { color: var(--green-l); }
+  .faq p { color: var(--tx2); margin-top: 10px; line-height: 1.6; }
 </style>
