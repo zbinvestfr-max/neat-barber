@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Photo from '../components/Photo.astro';
+import Lines from '../components/Lines.astro';
 import ServiceList from '../components/ServiceList.astro';
 import { Image } from 'astro:assets';
 import { PRODUITS } from '../data/produits';
@@ -109,7 +110,7 @@ const articles = (await getPublishedArticles()).slice(0, 2);
         <p class="ey">Le salon</p>
         <h2 class="d h-m">À deux pas de Châtelet</h2>
         <p>{SALON.street}, {SALON.postalCode} {SALON.city}. Entre la rue de Rivoli et le Pont Neuf.</p>
-        <div class="chips"><span class="metro">M1</span><span class="metro">M4</span><span class="metro">M7</span><span class="metro">M11</span><span class="metro">M14</span><span class="metro">RER A · B · D</span></div>
+        <Lines metro={['1', '4', '7', '11', '14']} rer={['A', 'B', 'D']} size={28} />
         <p class="muted" style="font-size:14px">Avec ou sans rendez-vous selon disponibilité · café, thé et boissons offerts.</p>
         <a class="btn btn--ghost" href="/salon">Itinéraire et horaires</a>
       </div>
