@@ -1,9 +1,10 @@
 ---
 import { SALON, NAV } from '../data/salon';
+import Logomark from './Logomark.astro';
 ---
 <footer class="footer">
   <div class="wrap">
-    <span class="d">NEAT</span>
+    <div class="footer__brand"><span class="d">NEAT</span><Logomark size={30} color="#8DB79A" /></div>
     <div class="footer__grid">
       <div>
         <p>{SALON.street}<br />{SALON.postalCode} {SALON.city}</p>

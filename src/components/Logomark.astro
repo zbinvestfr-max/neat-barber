@@ -1,0 +1,9 @@
+---
+/** Logo secondaire NEAT (monogramme « N » du Mito Studio), redessiné en SVG à partir du fichier officiel. */
+interface Props { size?: number; color?: string; class?: string; title?: string }
+const { size = 32, color = 'currentColor', class: cls = '', title } = Astro.props;
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 877 877" fill={color} role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <path d="M0 0H877V134H542V394L334 134H0Z" />
+  <path d="M0 743H334V484L542 743H877V877H0Z" />
+</svg>
