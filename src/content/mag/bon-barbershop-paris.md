@@ -6,8 +6,8 @@ category: Salon
 date: 2026-12-03
 order: 8
 readingTime: 6
-photo: salon-fauteuils
-photoAlt: "Le barbershop NEAT à Paris 1er : fauteuils de barbier, plantes et comptoir NEAT"
+photo: devanture-terrasse
+photoAlt: "La devanture du barbershop NEAT et sa terrasse, rue des Bourdonnais à Paris 1er"
 faq:
   - q: "Comment trouver un bon barbier à Paris ?"
     a: "Regarde les avis récents (et pas seulement la note), vérifie que les prix sont affichés clairement, et observe si le barbier prend le temps de te poser des questions avant de couper. Un bon barbier commence toujours par comprendre ce que tu veux."
