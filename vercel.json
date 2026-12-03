@@ -1,9 +1,37 @@
 {
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/reservation",
+      "destination": "/booking",
+      "permanent": true
+    },
+    {
+      "source": "/tarifs",
+      "destination": "/prestations",
+      "permanent": true
+    },
+    {
+      "source": "/le-mag/page/:n",
+      "destination": "/le-mag",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

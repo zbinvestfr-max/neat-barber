@@ -4,8 +4,5 @@ import { defineConfig } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://neatparis.fr',
-  redirects: {
-    '/reservation': '/booking',
-    '/tarifs': '/prestations',
-  },
+  // Redirections 301 des anciennes adresses : gérées dans vercel.json
 });
