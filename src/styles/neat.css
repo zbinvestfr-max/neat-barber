@@ -371,3 +371,5 @@ a.rating--g:hover strong { text-decoration: underline; }
 .mag-card { display: flex; flex-direction: column; gap: 6px; color: var(--ink); }
 .mag-card h3 { font-size: 17px; font-weight: 600; line-height: 1.35; }
 .mag-card:hover h3 { text-decoration: underline; }
+/* Contraste : surtitre dans la carte foncée Signature, même sur fond clair */
+.feature .ey { color: var(--green-l) !important; }
