@@ -268,3 +268,16 @@ body.has-bbar { padding-bottom: 88px; }
   .lp__head { grid-area: head; } .lp__book { grid-area: book; } .lp__why { grid-area: why; }
 }
 @media (min-width: 900px) { .hero--page .h-l, .lp .h-l { font-size: 54px; } }
+
+/* Produits */
+.prod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+@media (min-width: 900px) { .prod-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; } }
+.prod { display: flex; flex-direction: column; gap: 6px; }
+.prod__img { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #e9e9eb; margin-bottom: 6px; }
+.prod__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+a.prod:hover .prod__img img { transform: scale(1.03); }
+.prod__row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.prod__row h2, .prod__row h3 { font-size: 15px; font-weight: 600; }
+.prod__row strong { font-size: 15px; }
+.prod__usage { font-size: 13px; color: var(--ink-mu); }
+.prod__detail { font-size: 14px; color: var(--ink2); line-height: 1.5; }
