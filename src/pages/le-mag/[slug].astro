@@ -60,7 +60,7 @@ if (d.faq.length) {
         <p class="muted" style="font-size:13px">Par l'équipe NEAT · <time datetime={d.date.toISOString()}>{date}</time> · {d.readingTime} min de lecture</p>
       </div>
     </section>
-    <div class="wrap narrow"><Photo name={d.photo as any} alt={d.photoAlt} style="height:clamp(240px,42vw,420px)" eager sizes="(min-width: 800px) 760px, 100vw" /></div>
+    <div class="wrap narrow"><Photo name={d.photo as any} alt={d.photoAlt} position={d.photoPosition} style="height:clamp(240px,42vw,420px)" eager sizes="(min-width: 800px) 760px, 100vw" /></div>
     <section class="s s--light" style="margin-top:-140px;padding-top:170px">
       <div class="wrap narrow prose"><Content /><p class="end-mark" aria-hidden="true"><Logomark size={22} /></p></div>
       {d.faq.length > 0 && (
