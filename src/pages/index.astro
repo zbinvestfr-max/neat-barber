@@ -1,52 +1,146 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
-import SliderServices from "../components/Index/ServicesSlider.astro";
-import Testimonials from "../components/Index/Testimonials.astro";
-import About from "../components/Index/About.astro";
-import Prices from "../components/Index/Prices.astro";
-import WhyChooseUs from "../components/Index/WhyChooseUs.astro";
-import Stats from "../components/Index/Stats.astro";
-import PhotoGallery from "../components/Index/PhotoGallery.astro";
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import ServiceList from '../components/ServiceList.astro';
+import { SALON, TEAM, REVIEWS } from '../data/salon';
+import { getPublishedArticles } from '../data/mag';
+const articles = (await getPublishedArticles()).slice(0, 2);
 ---
+<Layout
+  title="Barbier Paris 1er – Châtelet, Rivoli · NEAT Barber Shop"
+  description={`Barbier premium à Paris 1er, entre Châtelet et le Pont Neuf. Coupe, barbe à la serviette chaude, rituel Signature. ${SALON.rating}/5 sur ${SALON.reviewsLabel}. Réservez en 30 secondes.`}
+>
+  <section class="hero">
+    <div class="wrap grid2" style="padding-left:0;padding-right:0">
+      <Photo name="client" class="ph hero__img" eager position="50% 30%" sizes="(min-width: 900px) 540px, 100vw" />
+      <div class="hero__txt wrap stack" style="order:-1">
+        <p class="ey">Barbershop · Paris 1er</p>
+        <p class="d h-xl hero-title">Là où tout est gris, notre art est <span class="green">couleur.</span></p>
+        <h1 style="font-size:16px;font-weight:500;color:var(--tx2)">Votre barbier à Paris 1er, entre Châtelet, Rivoli et le Pont Neuf.</h1>
+        <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><strong>{SALON.rating}</strong><span class="muted">· {SALON.reviewsLabel}</span></div>
+        <div class="btn-row">
+          <a class="btn btn--green" href="/booking">Réserver en 30 secondes</a>
+          <a class="btn btn--ghost" href={SALON.whatsappHref} target="_blank" rel="noopener">Sans rendez-vous ? Écrivez-nous</a>
+        </div>
+        <div class="chips"><span class="chip">{SALON.street}</span><span class="chip">{SALON.hoursShort}</span><span class="chip">Café offert</span></div>
+      </div>
+    </div>
+  </section>
+  <style>
+    @media (max-width: 899px) { .hero .hero__txt { order: 0 !important; } }
+  </style>
 
-<Layout title="NEAT Barber - Paris">
-  <!-- Header now contains the navbar, Hero is separate -->
-  <Header />
-
-  <!-- Slider Services Section -->
-  <section id="services-slider">
-    <SliderServices />
+  <section class="s s--light">
+    <div class="wrap narrow stack">
+      <p class="ey">La carte</p>
+      <h2 class="d h-m">Nos prestations</h2>
+      <ServiceList names={['Classic NEAT #1', 'Barbe NEAT', 'Complète NEAT']} />
+      <a class="btn btn--ghost" href="/prestations">Voir toute la carte</a>
+    </div>
   </section>
 
-  <!-- Testimonials Section -->
-  <section id="testimonials">
-    <Testimonials />
+  <section class="s">
+    <div class="wrap grid2">
+      <div class="stack">
+        <p class="ey">Le rituel</p>
+        <h2 class="d h-m">Signature NEAT</h2>
+        <ol class="steps">
+          <li><span class="n">01</span><span>Diagnostic et conseil, café ou thé offert</span></li>
+          <li><span class="n">02</span><span>Shampoing et coupe sur mesure</span></li>
+          <li><span class="n">03</span><span>Barbe à la serviette chaude</span></li>
+          <li><span class="n">04</span><span>Soin du visage et coiffage</span></li>
+        </ol>
+        <a class="btn btn--ghost" href="/prestations/rituel-signature">Découvrir le rituel · 65 €</a>
+      </div>
+      <Photo name="soin-visage" style="height:340px" position="50% 40%" />
+    </div>
   </section>
 
-  <!-- About Section -->
-  <section id="about">
-    <About />
+  <section class="s s--light">
+    <div class="wrap stack">
+      <p class="ey">L'équipe</p>
+      <h2 class="d h-m">Rencontrez l'équipe</h2>
+      <p class="lead" style="margin-top:-6px">Quatre barbiers, un même protocole NEAT. Vous choisissez le vôtre au moment de réserver.</p>
+      <div class="scroller">
+        {TEAM.map((b) => (
+          <a href={b.published ? `/equipe/${b.slug}` : '/equipe'} class="stack-s">
+            <Photo name={b.photo as any} style="height:260px" position="50% 30%" sizes="(min-width: 900px) 260px, 72vw" alt={`Coupe réalisée au salon NEAT`} />
+            <h3 style="font-size:16px;font-weight:600">{b.name}</h3>
+          </a>
+        ))}
+      </div>
+      <a class="link" href="/equipe">Voir l'équipe</a>
+    </div>
   </section>
 
-  <!-- Pricing Section -->
-  <section id="prices">
-    <Prices />
+  <section class="s">
+    <div class="wrap stack">
+      <p class="ey">Avis Google</p>
+      <div style="display:flex;align-items:baseline;gap:12px"><span class="d" style="font-size:76px">{SALON.rating}</span><span class="muted">sur 5 · {SALON.reviewsLabel}</span></div>
+      <div class="grid2" style="align-items:stretch">
+        {REVIEWS.map((r) => (
+          <figure class="card quote">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <blockquote>« {r.text} »</blockquote>
+            <figcaption>{r.author} · avis Google</figcaption>
+          </figure>
+        ))}
+      </div>
+      <a class="link" href={SALON.mapsHref} target="_blank" rel="noopener">Lire les avis sur Google</a>
+    </div>
   </section>
 
-  <!-- Why Choose Us Section -->
-  <section id="why-us">
-    <WhyChooseUs />
+  <section class="s s--card">
+    <div class="wrap grid2">
+      <Photo name="facade-large" style="height:260px" position="50% 50%" />
+      <div class="stack">
+        <p class="ey">Le salon</p>
+        <h2 class="d h-m">À deux pas de Châtelet</h2>
+        <p>{SALON.street}, {SALON.postalCode} {SALON.city}. Entre la rue de Rivoli et le Pont Neuf.</p>
+        <div class="chips"><span class="metro">M1</span><span class="metro">M4</span><span class="metro">M7</span><span class="metro">M11</span><span class="metro">M14</span><span class="metro">RER A · B · D</span></div>
+        <p class="muted" style="font-size:14px">Avec ou sans rendez-vous selon disponibilité · café, thé et boissons offerts.</p>
+        <a class="btn btn--ghost" href="/salon">Itinéraire et horaires</a>
+      </div>
+    </div>
   </section>
 
-  <!-- Stats Section -->
-  <section id="stats">
-    <Stats />
+  <section class="s s--light">
+    <div class="wrap stack">
+      <p class="ey">Au salon</p>
+      <h2 class="d h-m">Les produits Sapiens</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+        {['Pommade', 'Poudre', 'Spray'].map((p, i) => (
+          <a href="/produits" class="stack-s">
+            <div class="tile"><span>Sapiens</span><span class="d">{p}</span></div>
+            <span style="font-size:13px;font-weight:600">{['Pommade', 'Poudre texturisante', 'Spray eau de mer'][i]}</span>
+          </a>
+        ))}
+      </div>
+      <a class="link" href="/produits">Voir les produits</a>
+    </div>
   </section>
 
-  <!-- Photo Gallery Section -->
-  <section id="gallery">
-    <PhotoGallery />
+  <section class="s s--green" style="padding:44px 0">
+    <div class="wrap stack" style="gap:14px">
+      <h2 class="d h-s">Offrez une coupe NEAT</h2>
+      <p style="color:#e3ede6">La carte cadeau, valable sur toutes les prestations.</p>
+      <a class="btn btn--light" href="/carte-cadeau" style="align-self:flex-start">Offrir une carte cadeau</a>
+    </div>
   </section>
 
+  {articles.length > 0 && (
+    <section class="s">
+      <div class="wrap stack">
+        <p class="ey">Le Mag</p>
+        <h2 class="d h-m">Conseils de barbier</h2>
+        {articles.map((a) => (
+          <a href={`/le-mag/${a.id}`} style="display:flex;gap:14px;align-items:center">
+            <span class="muted" style="font-size:11px;letter-spacing:.16em;text-transform:uppercase">{a.data.category}</span>
+            <h3 style="font-size:16px;font-weight:600">{a.data.title}</h3>
+          </a>
+        ))}
+        <a class="link" href="/le-mag">Tous les articles</a>
+      </div>
+    </section>
+  )}
 </Layout>

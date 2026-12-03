@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SALON } from '../data/salon';
+const faq: [string, string][] = [
+  ['Peut-on venir sans rendez-vous ?', "Oui, selon la place. Pour être sûr d'être pris tout de suite, réservez en ligne en 30 secondes ou écrivez-nous sur WhatsApp."],
+  ['Quel est le meilleur barbier à Châtelet ?', `Celui qui vous écoute avant de couper. Chez NEAT, chaque coupe commence par un diagnostic, et nos clients nous donnent ${SALON.rating}/5 sur ${SALON.reviewsLabel}.`],
+  ['Comment venir au salon ?', `${SALON.street}, ${SALON.postalCode} ${SALON.city}. Métro Châtelet (lignes 1, 4, 7, 11, 14, RER A, B, D), Pont Neuf (ligne 7) ou Louvre – Rivoli (ligne 1).`],
+  ['Quels sont vos horaires ?', 'Le salon est ouvert tous les jours, du lundi au dimanche, de 10h à 20h.'],
+  ['Combien de temps dure une coupe ?', 'Comptez 30 minutes pour une coupe ou une barbe, et 1 heure pour les forfaits coupe + barbe et le rituel Signature.'],
+  ['Faites-vous les dégradés ?', 'Oui : dégradé bas, moyen ou haut, à la tondeuse ou aux ciseaux, adapté à la forme de votre visage.'],
+  ['Coupez-vous les cheveux bouclés et afro ?', 'Oui, nos barbiers travaillent tous les types de cheveux : raides, ondulés, bouclés et afro.'],
+  ['Puis-je choisir mon barbier ?', "Oui. Au moment de réserver, choisissez votre barbier à l'étape « Avec qui ? », ou laissez « Sans préférence »."],
+  ['Comment annuler ou déplacer un rendez-vous ?', 'Depuis le lien reçu dans le SMS de confirmation ou depuis votre compte Planity. Vous pouvez aussi nous appeler.'],
+  ['Vendez-vous des produits coiffants ?', 'Oui, les produits Sapiens utilisés au fauteuil sont en vente au salon : pommade, poudre texturisante, spray eau de mer…'],
+];
+const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Layout title="Questions fréquentes · NEAT, barbier Paris 1er" description="Sans rendez-vous, horaires, accès, durée d'une coupe, dégradés, cheveux bouclés et afro : toutes les réponses sur NEAT, barbier à Châtelet." jsonld={jsonld}>
+  <section class="s" style="padding-bottom:36px">
+    <div class="wrap narrow stack-s">
+      <p class="crumbs"><a href="/">Accueil</a> / FAQ</p>
+      <h1 class="d h-l">Questions fréquentes</h1>
+    </div>
+  </section>
+  <section class="s s--light">
+    <div class="wrap narrow faq">
+      {faq.map(([q, a], i) => <details open={i < 3}><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+</Layout>

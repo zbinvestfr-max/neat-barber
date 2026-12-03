@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+const products = [
+  ['Poudre texturisante', 'Volume et effet mat'],
+  ['Spray eau de mer', 'Texture naturelle, effet décoiffé'],
+  ['Gel de rasage', 'Pour un rasage net et confortable'],
+  ['Exfoliant visage', 'Le soin utilisé au fauteuil'],
+];
+---
+<Layout title="Produits coiffants Sapiens · NEAT Barber Shop Paris 1er" description="Pommade, poudre texturisante, spray eau de mer : les produits Sapiens utilisés au fauteuil chez NEAT, en vente au salon, rue des Bourdonnais.">
+  <section class="s" style="padding-bottom:36px">
+    <div class="wrap narrow stack-s">
+      <p class="crumbs"><a href="/">Accueil</a> / Produits</p>
+      <h1 class="d h-l">Nos produits Sapiens</h1>
+      <p class="lead">Les produits qu'on utilise au fauteuil, pour refaire votre coiffure chez vous. En vente au salon : votre barbier vous montre le geste en fin de coupe.</p>
+    </div>
+  </section>
+  <section class="s s--light">
+    <div class="wrap narrow stack">
+      <article class="stack-s">
+        <div class="tile tile--xl"><span>Sapiens · best-seller du salon</span><span class="d">Pommade</span></div>
+        <h2 style="font-size:18px;font-weight:600">Pommade</h2>
+        <p style="color:var(--ink2)">Pour coiffer et tenir toute la journée. Demandez conseil à votre barbier pour le fini qui vous va.</p>
+      </article>
+      <div class="pgrid">
+        {products.map(([n, d]) => (
+          <article class="stack-s">
+            <div class="tile tile--l"><span>Sapiens</span><span class="d">{n}</span></div>
+            <h2 style="font-size:15px;font-weight:600">{n}</h2>
+            <p style="font-size:13px;color:var(--ink-mu)">{d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+</style>
