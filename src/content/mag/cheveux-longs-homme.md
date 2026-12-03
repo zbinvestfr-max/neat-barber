@@ -6,7 +6,7 @@ category: Coupe
 date: 2026-12-03
 order: 4
 readingTime: 7
-photo: coupe-en-action
+photo: coupe-cheveux-longs
 photoAlt: "Barbier NEAT travaillant une coupe aux ciseaux au salon de Paris 1er"
 service: Classic NEAT #1
 faq:

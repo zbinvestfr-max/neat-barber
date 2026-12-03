@@ -6,7 +6,7 @@ category: Coupe
 date: 2026-12-03
 order: 3
 readingTime: 6
-photo: degrade-barbe
+photo: degrade-nuque
 photoAlt: "Dégradé homme réalisé au salon NEAT à Paris 1er"
 service: Classic NEAT #1
 faq:

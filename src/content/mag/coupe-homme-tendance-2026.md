@@ -6,7 +6,7 @@ category: Coupe
 date: 2026-12-03
 order: 2
 readingTime: 8
-photo: client
+photo: coupe-frange
 photoAlt: "Client NEAT avec un dégradé et des cheveux texturés devant le salon à Paris 1er"
 service: Classic NEAT #1
 faq:

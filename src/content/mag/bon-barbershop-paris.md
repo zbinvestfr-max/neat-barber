@@ -6,7 +6,7 @@ category: Salon
 date: 2026-12-03
 order: 8
 readingTime: 6
-photo: interieur-large
+photo: salon-fauteuils
 photoAlt: "Intérieur du barbershop NEAT à Paris 1er, fauteuils de barbier noirs"
 faq:
   - q: "Comment trouver un bon barbier à Paris ?"

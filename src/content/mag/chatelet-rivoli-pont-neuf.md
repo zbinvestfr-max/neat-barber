@@ -6,7 +6,7 @@ category: Quartier
 date: 2026-12-03
 order: 10
 readingTime: 6
-photo: vue-rivoli
+photo: terrasse-rue
 photoAlt: "Vue de la rue des Bourdonnais, près de la rue de Rivoli, devant le salon NEAT"
 faq:
   - q: "Comment venir chez NEAT en métro ?"

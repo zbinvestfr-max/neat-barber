@@ -6,7 +6,7 @@ category: Coupe
 date: 2026-12-03
 order: 6
 readingTime: 7
-photo: fade-boucles
+photo: afro-ciseaux
 photoAlt: "Dégradé sur cheveux bouclés réalisé chez NEAT, barbier à Paris 1er"
 service: Classic NEAT #1
 faq:

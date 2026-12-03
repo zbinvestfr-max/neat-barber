@@ -6,7 +6,7 @@ category: Coupe
 date: 2026-12-03
 order: 1
 readingTime: 7
-photo: fade-afro
+photo: fade-tondeuse
 photoAlt: "Fade réalisé sur cheveux crépus au salon NEAT, Paris 1er"
 service: Classic NEAT #1
 faq:

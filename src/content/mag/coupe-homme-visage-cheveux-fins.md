@@ -6,7 +6,7 @@ category: Coupe
 date: 2026-12-03
 order: 9
 readingTime: 6
-photo: fade-boucles
+photo: coupe-mi-longue
 photoAlt: "Coupe homme adaptée à la forme du visage, réalisée chez NEAT à Paris 1er"
 service: Classic NEAT #1
 faq:

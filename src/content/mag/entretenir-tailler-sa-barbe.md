@@ -6,7 +6,7 @@ category: Barbe
 date: 2026-12-03
 order: 7
 readingTime: 7
-photo: soin-visage
+photo: soin-barbe
 photoAlt: "Soin de la barbe à la serviette chaude au salon NEAT, Paris 1er"
 service: Barbe NEAT
 faq:
