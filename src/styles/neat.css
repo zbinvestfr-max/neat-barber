@@ -1,3 +1,11 @@
+/* Polices hébergées sur le site (plus rapide, pas d'appel à Google Fonts) */
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/poppins-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/poppins-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/anton-latin-400-normal.woff2') format('woff2'); }
+/* Police de secours calibrée sur Poppins : le texte ne bouge pas quand la vraie police arrive */
+@font-face { font-family: 'Poppins Fallback'; src: local('Arial'), local('Helvetica'), local('Roboto'); size-adjust: 112.16%; ascent-override: 93.62%; descent-override: 31.21%; line-gap-override: 8.92%; }
+
 /* NEAT — charte anthracite & blanc (couleur des murs du salon) */
 :root {
   --bg: #2e2f33;
@@ -18,7 +26,7 @@
   --green-l: #8db79a;
   --star: #e8c65a;
   --display: Impact, 'Anton', 'Arial Narrow', sans-serif;
-  --text: 'Poppins', system-ui, sans-serif;
+  --text: 'Poppins', 'Poppins Fallback', system-ui, sans-serif;
   --radius: 16px;
   --header-h: 72px;
 }
