@@ -1,5 +1,13 @@
 /** Photos du salon (shooting NEAT). Astro les redimensionne et les convertit automatiquement. */
 import degradeBarbe from '../assets/photos/a06d68bc-image.jpg';
+import salonDevanture from '../assets/photos/salon-devanture.jpg';
+import salonAmbiance from '../assets/photos/salon-ambiance.jpg';
+import salonServiette from '../assets/photos/salon-serviette.jpg';
+import salonClient from '../assets/photos/salon-client.jpg';
+import salonBrushing from '../assets/photos/salon-brushing.jpg';
+import salonAfro from '../assets/photos/salon-afro.jpg';
+import salonTondeuse from '../assets/photos/salon-tondeuse.jpg';
+import salonEnseigne from '../assets/photos/salon-enseigne.jpg';
 import barbierAdriana from '../assets/photos/barbier-adriana.jpg';
 import barbierSteven from '../assets/photos/barbier-steven.jpg';
 import barbierClement from '../assets/photos/barbier-clement.jpg';
@@ -32,6 +40,14 @@ import devantureTerrasse from '../assets/photos/devanture-terrasse.jpg';
 import sapiensPommade from '../assets/produits/pommade-mate.jpg';
 
 export const PHOTOS = {
+  'salon-devanture': { src: salonDevanture, alt: "Devanture du barbershop NEAT, 18 rue des Bourdonnais, Paris 1er" },
+  'salon-ambiance': { src: salonAmbiance, alt: "Barbiers NEAT au travail dans le salon, Paris 1er" },
+  'salon-serviette': { src: salonServiette, alt: "Taille de barbe à la serviette chaude chez NEAT" },
+  'salon-client': { src: salonClient, alt: "Client NEAT devant la porte du salon" },
+  'salon-brushing': { src: salonBrushing, alt: "Coiffage au sèche-cheveux après une coupe homme chez NEAT" },
+  'salon-afro': { src: salonAfro, alt: "Coupe sur cheveux afro au salon NEAT" },
+  'salon-tondeuse': { src: salonTondeuse, alt: "Contours de barbe à la tondeuse chez NEAT" },
+  'salon-enseigne': { src: salonEnseigne, alt: "Enseigne NEAT au-dessus de la vitrine du salon" },
   'barbier-adriana': { src: barbierAdriana, alt: 'Adriana, barbière chez NEAT, en pleine taille de barbe' },
   'barbier-steven': { src: barbierSteven, alt: 'Steven, barbier chez NEAT, taille de barbe à la serviette chaude' },
   'barbier-clement': { src: barbierClement, alt: 'Clément, barbier chez NEAT, finition de coupe' },
