@@ -3,23 +3,26 @@ import Layout from '../../layouts/Layout.astro';
 import Photo from '../../components/Photo.astro';
 import { SALON, TEAM } from '../../data/salon';
 ---
-<Layout title="L'équipe de barbiers NEAT · Paris 1er" description="Rencontrez Clément, Adriana, Steven et Yves, les barbiers de NEAT à Paris 1er. Choisissez votre barbier au moment de réserver.">
+<Layout title="L'équipe de barbiers NEAT · Paris 1er" description="Clément, Adriana, Steven et Yves-Morgan : les barbiers de NEAT à Paris 1er, entre Châtelet et le Pont Neuf. Choisis ton barbier au moment de réserver.">
   <section class="s" style="padding-bottom:36px">
     <div class="wrap stack-s">
       <p class="crumbs"><a href="/">Accueil</a> / L'équipe</p>
       <h1 class="d h-l">Rencontrez l'équipe</h1>
-      <p class="lead">Chacun a sa patte, tous suivent le même protocole NEAT. Au moment de réserver, choisissez votre barbier à l'étape « Avec qui ? ».</p>
+      <p class="lead">Chacun a sa patte, tous partagent la même exigence. Au moment de réserver, choisis ton barbier à l'étape « Avec qui ? ».</p>
     </div>
   </section>
   <section class="s s--light">
     <div class="wrap stack">
       <div class="team">
         {TEAM.map((b) => (
-          <article class="stack-s">
-            <Photo name={b.photo as any} style="aspect-ratio:4 / 5" position="50% 30%" sizes="(min-width: 900px) 260px, 50vw" />
-            <h2 style="font-size:17px;font-weight:600">{b.name}</h2>
-            {b.specialty && <p class="muted" style="font-size:13px;margin-top:-6px">{b.specialty}</p>}
-            {b.published && <a class="btn btn--ghost" style="min-height:44px" href={`/equipe/${b.slug}`}>Voir le profil</a>}
+          <article class="barber">
+            <Photo name={b.photo as any} style="aspect-ratio:4 / 5" position="50% 30%" sizes="(min-width: 900px) 220px, 100vw" alt={`${b.name}, barbier chez NEAT à Paris 1er`} />
+            <div class="stack-s">
+              <h2 class="d h-s">{b.name}</h2>
+              {b.specialty && <p class="barber__tag">{b.specialty}</p>}
+              {b.bio && <p class="barber__bio">{b.bio}</p>}
+              {b.published && <a class="link" href={`/equipe/${b.slug}`}>Voir le profil</a>}
+            </div>
           </article>
         ))}
       </div>
@@ -28,7 +31,7 @@ import { SALON, TEAM } from '../../data/salon';
   </section>
   <section class="s">
     <div class="wrap grid2">
-      <Photo name="interieur-large" style="height:260px" />
+      <Photo name="salon-ambiance" style="height:320px" position="50% 45%" />
       <div class="stack">
         <p class="ey">Notre histoire</p>
         <h2 class="d h-s">Fondé en {SALON.founded} par Bruno et Zak</h2>
@@ -39,12 +42,16 @@ import { SALON, TEAM } from '../../data/salon';
   <section class="s s--card">
     <div class="wrap stack-s">
       <h2 style="font-size:18px;font-weight:600">NEAT recrute</h2>
-      <p class="lead">Barbiers confirmés ou alternants : écrivez-nous avec votre Instagram.</p>
+      <p class="lead">Barbiers confirmés ou alternants : écris-nous avec ton Instagram.</p>
       <a class="link" href={`mailto:${SALON.email}?subject=Candidature%20NEAT`}>{SALON.email}</a>
     </div>
   </section>
 </Layout>
 <style>
-  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
-  @media (min-width: 900px) { .team { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .team { display: grid; grid-template-columns: 1fr; gap: 36px; }
+  .barber { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .barber__tag { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+  .barber__bio { font-size: 15px; line-height: 1.7; color: var(--ink2); }
+  @media (min-width: 700px) { .barber { grid-template-columns: 200px 1fr; gap: 24px; align-items: start; } }
+  @media (min-width: 1100px) { .team { grid-template-columns: 1fr 1fr; gap: 48px 40px; } }
 </style>
