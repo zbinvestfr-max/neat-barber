@@ -79,7 +79,7 @@ const articles = (await getPublishedArticles()).slice(0, 3);
       <div class="scroller">
         {TEAM.map((b) => (
           <a href={b.published ? `/equipe/${b.slug}` : '/equipe'} class="stack-s">
-            <Photo name={b.photo as any} style="height:260px" position="50% 30%" sizes="(min-width: 900px) 260px, 72vw" alt={`Coupe réalisée au salon NEAT`} />
+            <Photo name={b.photo as any} style="aspect-ratio:4 / 5" position="50% 30%" sizes="(min-width: 900px) 260px, 72vw" />
             <h3 style="font-size:16px;font-weight:600">{b.name}</h3>
           </a>
         ))}
