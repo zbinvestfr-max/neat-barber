@@ -75,12 +75,13 @@ const articles = (await getPublishedArticles()).slice(0, 3);
     <div class="wrap stack">
       <p class="ey">L'équipe</p>
       <h2 class="d h-m">Rencontrez l'équipe</h2>
-      <p class="lead" style="margin-top:-6px">Quatre barbiers, un même protocole NEAT. Vous choisissez le vôtre au moment de réserver.</p>
+      <p class="lead" style="margin-top:-6px">Quatre barbiers, quatre styles, la même exigence. Tu choisis le tien au moment de réserver.</p>
       <div class="scroller">
         {TEAM.map((b) => (
           <a href={b.published ? `/equipe/${b.slug}` : '/equipe'} class="stack-s">
             <Photo name={b.photo as any} style="aspect-ratio:4 / 5" position="50% 30%" sizes="(min-width: 900px) 260px, 72vw" />
             <h3 style="font-size:16px;font-weight:600">{b.name}</h3>
+            {b.specialty && <p class="muted" style="font-size:13px;margin-top:-6px">{b.specialty}</p>}
           </a>
         ))}
       </div>
