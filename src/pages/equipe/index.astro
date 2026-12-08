@@ -16,7 +16,7 @@ import { SALON, TEAM } from '../../data/salon';
       <div class="team">
         {TEAM.map((b) => (
           <article class="barber">
-            <Photo name={b.photo as any} style="aspect-ratio:4 / 5" position="50% 30%" sizes="(min-width: 900px) 220px, 100vw" alt={`${b.name}, barbier chez NEAT à Paris 1er`} />
+            <Photo name={b.photo as any} style="aspect-ratio:4 / 5" position="50% 30%" sizes="(min-width: 900px) 220px, 100vw" alt={`${b.name}, ${b.slug === 'adriana' ? 'barbière' : 'barbier'} chez NEAT à Paris 1er`} />
             <div class="stack-s">
               <h2 class="d h-s">{b.name}</h2>
               {b.specialty && <p class="barber__tag">{b.specialty}</p>}
@@ -35,7 +35,7 @@ import { SALON, TEAM } from '../../data/salon';
       <div class="stack">
         <p class="ey">Notre histoire</p>
         <h2 class="d h-s">Fondé en {SALON.founded} par Bruno et Zak</h2>
-        <p class="lead">Bruno et Zak se connaissent depuis l'enfance. Ce qui les réunit, en plus de l'amitié : une vraie passion pour l'univers du barbier. Le geste précis, le dégradé parfait, ce moment où tu te poses dans le fauteuil et où quelqu'un prend vraiment soin de toi.</p>
+        <p class="lead">Bruno et Zak se connaissent depuis leurs 17 ans. Ce qui les réunit, en plus de l'amitié : une vraie passion pour l'univers du barbier. Le geste précis, le dégradé parfait, ce moment où tu te poses dans le fauteuil et où quelqu'un prend vraiment soin de toi.</p>
         <p class="lead">En 2024, ils ouvrent NEAT rue des Bourdonnais avec une idée claire : le barbier qu'ils auraient voulu trouver. Un lieu où l'on prend le temps, où chaque geste suit un protocole, et où l'on se sent bien dès qu'on passe la porte. Deux ans plus tard, le salon a fait peau neuve, l'équipe a grandi, et plus de 400 clients lui ont donné 4,9 sur 5 sur Google.</p>
       </div>
     </div>
