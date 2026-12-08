@@ -16,7 +16,7 @@ import { SALON, TEAM } from '../../data/salon';
       <div class="team">
         {TEAM.map((b) => (
           <article class="stack-s">
-            <Photo name={b.photo as any} style="height:240px" position="50% 30%" sizes="(min-width: 900px) 260px, 50vw" alt="Coupe réalisée au salon NEAT" />
+            <Photo name={b.photo as any} style="aspect-ratio:4 / 5" position="50% 30%" sizes="(min-width: 900px) 260px, 50vw" />
             <h2 style="font-size:17px;font-weight:600">{b.name}</h2>
             {b.specialty && <p class="muted" style="font-size:13px;margin-top:-6px">{b.specialty}</p>}
             {b.published && <a class="btn btn--ghost" style="min-height:44px" href={`/equipe/${b.slug}`}>Voir le profil</a>}

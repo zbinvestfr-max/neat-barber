@@ -9,7 +9,7 @@ export function getStaticPaths() {
 const { b } = Astro.props;
 ---
 <Layout title={`${b.name}, barbier chez NEAT · Paris 1er`} description={`${b.name}, barbier NEAT à Paris 1er. ${b.specialty ?? ''} Réservez avec ${b.name} en le choisissant à l'étape « Avec qui ? ».`}>
-  <Photo name={b.photo as any} class="ph" style="height:440px;border-radius:0" eager position="50% 30%" sizes="100vw" />
+  <Photo name={b.photo as any} class="ph" style="height:440px;border-radius:0" eager position="50% 25%" sizes="100vw" />
   <section class="s" style="padding-top:28px">
     <div class="wrap narrow stack">
       <p class="crumbs"><a href="/">Accueil</a> / <a href="/equipe">L'équipe</a> / {b.name}</p>
