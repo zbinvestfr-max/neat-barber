@@ -62,10 +62,10 @@ export type Barber = {
 };
 
 export const TEAM: Barber[] = [
-  { slug: 'clement', name: 'Clément', photo: 'coupe-en-action', published: false },
-  { slug: 'adriana', name: 'Adriana', photo: 'soin-visage', published: false },
-  { slug: 'steven', name: 'Steven', photo: 'fade-afro', published: false },
-  { slug: 'yves', name: 'Yves', photo: 'fade-boucles', published: false },
+  { slug: 'clement', name: 'Clément', photo: 'barbier-clement', published: false },
+  { slug: 'adriana', name: 'Adriana', photo: 'barbier-adriana', published: false },
+  { slug: 'steven', name: 'Steven', photo: 'barbier-steven', published: false },
+  { slug: 'yves', name: 'Yves', photo: 'barbier-yves', published: false },
 ];
 
 export const REVIEWS = [

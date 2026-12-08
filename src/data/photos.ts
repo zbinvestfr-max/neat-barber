@@ -1,5 +1,9 @@
 /** Photos du salon (shooting NEAT). Astro les redimensionne et les convertit automatiquement. */
 import degradeBarbe from '../assets/photos/a06d68bc-image.jpg';
+import barbierAdriana from '../assets/photos/barbier-adriana.jpg';
+import barbierSteven from '../assets/photos/barbier-steven.jpg';
+import barbierClement from '../assets/photos/barbier-clement.jpg';
+import barbierYves from '../assets/photos/barbier-yves.jpg';
 import fadeAfro from '../assets/photos/81919023-image.jpg';
 import fadeBoucles from '../assets/photos/825f004d-image.jpg';
 import soinVisage from '../assets/photos/00e5527d-image.jpg';
@@ -28,6 +32,10 @@ import devantureTerrasse from '../assets/photos/devanture-terrasse.jpg';
 import sapiensPommade from '../assets/produits/pommade-mate.jpg';
 
 export const PHOTOS = {
+  'barbier-adriana': { src: barbierAdriana, alt: 'Adriana, barbière chez NEAT, en pleine taille de barbe' },
+  'barbier-steven': { src: barbierSteven, alt: 'Steven, barbier chez NEAT, taille de barbe à la serviette chaude' },
+  'barbier-clement': { src: barbierClement, alt: 'Clément, barbier chez NEAT, finition de coupe' },
+  'barbier-yves': { src: barbierYves, alt: 'Yves, barbier chez NEAT, dégradé à la tondeuse' },
   'degrade-barbe': { src: degradeBarbe, alt: 'Dégradé et barbe taillée chez NEAT' },
   'fade-afro': { src: fadeAfro, alt: 'Dégradé sur cheveux afro, vu de profil' },
   'fade-boucles': { src: fadeBoucles, alt: 'Dégradé sur cheveux bouclés, vu de profil' },
