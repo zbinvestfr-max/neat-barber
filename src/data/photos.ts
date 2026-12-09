@@ -1,5 +1,7 @@
 /** Photos du salon (shooting NEAT). Astro les redimensionne et les convertit automatiquement. */
 import degradeBarbe from '../assets/photos/a06d68bc-image.jpg';
+import magDevantureCadeau from '../assets/photos/mag-devanture-cadeau.jpg';
+import magFauteuil from '../assets/photos/mag-fauteuil.jpg';
 import magBarbershopDevanture from '../assets/photos/mag-barbershop-devanture.jpg';
 import magBouclesTravail from '../assets/photos/mag-boucles-travail.jpg';
 import magPortraitClient from '../assets/photos/mag-portrait-client.jpg';
@@ -52,6 +54,8 @@ import devantureTerrasse from '../assets/photos/devanture-terrasse.jpg';
 import sapiensPommade from '../assets/produits/pommade-mate.jpg';
 
 export const PHOTOS = {
+  'mag-devanture-cadeau': { src: magDevantureCadeau, alt: "La devanture du salon NEAT et sa terrasse, rue des Bourdonnais à Paris 1er" },
+  'mag-fauteuil': { src: magFauteuil, alt: "Fauteuil de barbier et cape NEAT dans le salon rénové" },
   'mag-barbershop-devanture': { src: magBarbershopDevanture, alt: "Client NEAT assis devant la devanture du salon, rue des Bourdonnais" },
   'mag-boucles-travail': { src: magBouclesTravail, alt: "Cheveux bouclés travaillés par un barbier NEAT" },
   'mag-portrait-client': { src: magPortraitClient, alt: "Portrait d'un client NEAT, coiffage texturé et barbe courte" },
