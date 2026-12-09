@@ -6,8 +6,9 @@ category: Barbe
 date: 2026-12-03
 order: 7
 readingTime: 7
-photo: soin-barbe
-photoAlt: "Soin de la barbe à la serviette chaude au salon NEAT, Paris 1er"
+photo: mag-barbe-taille
+photoAlt: "Barbe fournie entretenue chez NEAT, barbier à Paris 1er"
+photoPosition: "50% 35%"
 service: Barbe NEAT
 faq:
   - q: "Tous les combien faut-il tailler sa barbe ?"

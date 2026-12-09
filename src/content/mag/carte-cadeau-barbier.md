@@ -6,8 +6,9 @@ category: Salon
 date: 2026-12-09
 order: 13
 readingTime: 4
-photo: salon-enseigne
-photoAlt: "L'enseigne du barbier NEAT au-dessus de la vitrine, Paris 1er"
+photo: mag-enseigne
+photoAlt: "L'enseigne NEAT sur la façade du salon, Paris 1er"
+photoPosition: "50% 40%"
 faq:
   - q: "Comment acheter une carte cadeau NEAT ?"
     a: "En ligne, sur notre page de réservation : choisis l'onglet « Offrir ». Le paiement et l'envoi se font via Planity, notre outil de réservation."

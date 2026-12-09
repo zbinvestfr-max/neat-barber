@@ -6,8 +6,9 @@ category: Coupe
 date: 2026-12-09
 order: 18
 readingTime: 5
-photo: degrade-barbe
-photoAlt: "Client NEAT avec côtés courts en dégradé et barbe taillée, Paris 1er"
+photo: mag-coupe-courte
+photoAlt: "Coupe courte texturée et barbe nette"
+photoPosition: "50% 25%"
 service: Complète NEAT
 faq:
   - q: "Quelle coupe quand on a des golfes ?"

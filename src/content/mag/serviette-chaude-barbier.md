@@ -6,8 +6,9 @@ category: Barbe
 date: 2026-12-09
 order: 19
 readingTime: 4
-photo: salon-serviette
-photoAlt: "Client NEAT avec une serviette chaude sur le visage pendant la taille de barbe"
+photo: mag-soin-serviette
+photoAlt: "Soin du visage après la serviette chaude chez NEAT"
+photoPosition: "50% 40%"
 service: Barbe NEAT
 faq:
   - q: "Pourquoi le barbier met une serviette chaude ?"

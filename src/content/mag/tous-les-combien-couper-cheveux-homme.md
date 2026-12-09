@@ -6,8 +6,9 @@ category: Coupe
 date: 2026-12-09
 order: 14
 readingTime: 4
-photo: fade-boucles
-photoAlt: "Dégradé net sur cheveux bouclés, réalisé chez NEAT à Paris 1er"
+photo: mag-fade-nuque
+photoAlt: "Dégradé à la tondeuse sur la nuque chez NEAT, Paris 1er"
+photoPosition: "50% 40%"
 service: Classic NEAT #1
 faq:
   - q: "Tous les combien refaire un dégradé ?"

@@ -6,9 +6,9 @@ category: Salon
 date: 2026-12-03
 order: 8
 readingTime: 6
-photo: devanture-terrasse
-photoPosition: "50% 0%"
-photoAlt: "La devanture du barbershop NEAT et sa terrasse, rue des Bourdonnais à Paris 1er"
+photo: mag-barbe-adriana
+photoAlt: "Taille de barbe à la serviette au barbershop NEAT, Paris 1er"
+photoPosition: "50% 35%"
 faq:
   - q: "Comment trouver un bon barbier à Paris ?"
     a: "Regarde les avis récents (et pas seulement la note), vérifie que les prix sont affichés clairement, et observe si le barbier prend le temps de te poser des questions avant de couper. Un bon barbier commence toujours par comprendre ce que tu veux."

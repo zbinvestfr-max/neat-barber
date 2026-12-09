@@ -6,8 +6,9 @@ category: Salon
 date: 2026-12-09
 order: 11
 readingTime: 5
-photo: salon-ambiance
-photoAlt: "Barbiers NEAT au travail dans le salon, à Paris 1er"
+photo: mag-prix
+photoAlt: "Coupe homme en cours chez NEAT, barbier à Paris 1er"
+photoPosition: "50% 30%"
 service: Classic NEAT #1
 faq:
   - q: "Combien coûte une coupe homme chez NEAT ?"

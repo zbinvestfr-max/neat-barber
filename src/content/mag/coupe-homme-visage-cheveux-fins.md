@@ -6,8 +6,9 @@ category: Coupe
 date: 2026-12-03
 order: 9
 readingTime: 6
-photo: coupe-mi-longue
-photoAlt: "Coupe homme adaptée à la forme du visage, réalisée chez NEAT à Paris 1er"
+photo: degrade-barbe
+photoAlt: "Dégradé net et barbe taillée, coupe réalisée chez NEAT à Paris 1er"
+photoPosition: "50% 30%"
 service: Classic NEAT #1
 faq:
   - q: "Quelle coupe pour un homme au visage rond ?"

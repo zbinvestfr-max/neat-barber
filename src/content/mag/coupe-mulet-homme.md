@@ -6,9 +6,9 @@ category: Coupe
 date: 2026-12-09
 order: 15
 readingTime: 5
-photo: salon-client
-photoAlt: "Client NEAT avec une coupe longue sur la nuque, devant le salon à Paris 1er"
-photoPosition: "50% 25%"
+photo: mag-mulet
+photoAlt: "Coupe longue à l'arrière coiffée au salon NEAT, Paris 1er"
+photoPosition: "50% 30%"
 service: Classic NEAT #1
 faq:
   - q: "Le mulet, c'est encore à la mode en 2026 ?"

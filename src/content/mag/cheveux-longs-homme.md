@@ -6,8 +6,9 @@ category: Coupe
 date: 2026-12-03
 order: 4
 readingTime: 7
-photo: coupe-cheveux-longs
-photoAlt: "Barbier NEAT travaillant une coupe aux ciseaux au salon de Paris 1er"
+photo: mag-cheveux-longs
+photoAlt: "Cheveux longs blonds, client NEAT à Paris 1er"
+photoPosition: "20% 27%"
 service: Classic NEAT #1
 faq:
   - q: "Combien de temps faut-il pour avoir les cheveux mi-longs ?"

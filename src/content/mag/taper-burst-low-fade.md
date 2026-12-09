@@ -6,8 +6,9 @@ category: Coupe
 date: 2026-12-03
 order: 1
 readingTime: 7
-photo: fade-tondeuse
-photoAlt: "Fade réalisé sur cheveux crépus au salon NEAT, Paris 1er"
+photo: mag-taper
+photoAlt: "Taper fade derrière l'oreille réalisé chez NEAT, Paris 1er"
+photoPosition: "50% 35%"
 service: Classic NEAT #1
 faq:
   - q: "Quelle est la différence entre un taper fade et un low fade ?"

@@ -6,8 +6,9 @@ category: Coupe
 date: 2026-12-09
 order: 17
 readingTime: 5
-photo: coupe-en-action
-photoAlt: "Barbier NEAT en pleine coupe aux ciseaux, Paris 1er"
+photo: mag-french-crop
+photoAlt: "French crop avec frange droite, coupe homme courte"
+photoPosition: "50% 35%"
 service: Classic NEAT #1
 faq:
   - q: "C'est quoi un french crop ?"
