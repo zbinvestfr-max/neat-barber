@@ -6,9 +6,9 @@ category: Salon
 date: 2026-12-09
 order: 13
 readingTime: 4
-photo: mag-enseigne
-photoAlt: "L'enseigne NEAT sur la façade du salon, Paris 1er"
-photoPosition: "50% 40%"
+photo: mag-devanture-cadeau
+photoAlt: "La devanture du barbier NEAT, rue des Bourdonnais à Paris 1er"
+photoPosition: "50% 6%"
 faq:
   - q: "Comment acheter une carte cadeau NEAT ?"
     a: "En ligne, sur notre page de réservation : choisis l'onglet « Offrir ». Le paiement et l'envoi se font via Planity, notre outil de réservation."

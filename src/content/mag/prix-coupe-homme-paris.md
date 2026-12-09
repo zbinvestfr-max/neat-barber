@@ -6,9 +6,9 @@ category: Salon
 date: 2026-12-09
 order: 11
 readingTime: 5
-photo: mag-outils
-photoAlt: "Tondeuses, ciseaux et rasoir d'un barbier NEAT à Paris 1er"
-photoPosition: "50% 55%"
+photo: mag-fauteuil
+photoAlt: "Fauteuil de barbier et cape NEAT dans le salon, Paris 1er"
+photoPosition: "50% 45%"
 service: Classic NEAT #1
 faq:
   - q: "Combien coûte une coupe homme chez NEAT ?"
