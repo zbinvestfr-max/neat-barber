@@ -384,3 +384,6 @@ a.rating--g:hover strong { text-decoration: underline; }
 .mag-card:hover h3 { text-decoration: underline; }
 /* Contraste : surtitre dans la carte foncée Signature, même sur fond clair */
 .feature .ey { color: var(--green-l) !important; }
+
+.btn--wa { gap: 10px; }
+.btn--wa .wa-logo { flex: none; }
