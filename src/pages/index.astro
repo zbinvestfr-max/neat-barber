@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Photo from '../components/Photo.astro';
+import WhatsAppLogo from '../components/WhatsAppLogo.astro';
 import GoogleRating from '../components/GoogleRating.astro';
 import Logomark from '../components/Logomark.astro';
 import Lines from '../components/Lines.astro';
@@ -33,7 +34,7 @@ const articles = (await getPublishedArticles()).slice(0, 3);
         <GoogleRating />
         <div class="btn-row">
           <a class="btn btn--green" href="/booking">Réserver en 30 secondes</a>
-          <a class="btn btn--ghost" href={SALON.whatsappHref} target="_blank" rel="noopener">Sans rendez-vous ? Écrivez-nous</a>
+          <a class="btn btn--ghost btn--wa" href={SALON.whatsappHref} target="_blank" rel="noopener" aria-label="Sans rendez-vous ? Écris-nous sur WhatsApp">Sans rendez-vous ? WhatsApp <WhatsAppLogo /></a>
         </div>
         <div class="chips"><span class="chip">{SALON.street}</span><span class="chip">{SALON.hoursShort}</span><span class="chip">Café offert</span></div>
       </div>
