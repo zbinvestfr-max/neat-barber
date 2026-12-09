@@ -6,9 +6,9 @@ category: Coupe
 date: 2026-12-09
 order: 18
 readingTime: 5
-photo: mag-coupe-courte
-photoAlt: "Coupe courte texturée et barbe nette"
-photoPosition: "50% 25%"
+photo: mag-portrait-client
+photoAlt: "Client NEAT avec un coiffage texturé et une barbe courte"
+photoPosition: "50% 30%"
 service: Complète NEAT
 faq:
   - q: "Quelle coupe quand on a des golfes ?"

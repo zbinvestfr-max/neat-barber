@@ -7,8 +7,8 @@ date: 2026-12-03
 order: 7
 readingTime: 7
 photo: mag-barbe-taille
-photoAlt: "Barbe fournie entretenue chez NEAT, barbier à Paris 1er"
-photoPosition: "50% 35%"
+photoAlt: "Barbe taillée aux contours nets, client NEAT à Paris 1er"
+photoPosition: "50% 45%"
 service: Barbe NEAT
 faq:
   - q: "Tous les combien faut-il tailler sa barbe ?"

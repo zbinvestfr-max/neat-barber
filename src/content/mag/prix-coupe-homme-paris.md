@@ -6,9 +6,9 @@ category: Salon
 date: 2026-12-09
 order: 11
 readingTime: 5
-photo: mag-prix
-photoAlt: "Coupe homme en cours chez NEAT, barbier à Paris 1er"
-photoPosition: "50% 30%"
+photo: mag-outils
+photoAlt: "Tondeuses, ciseaux et rasoir d'un barbier NEAT à Paris 1er"
+photoPosition: "50% 55%"
 service: Classic NEAT #1
 faq:
   - q: "Combien coûte une coupe homme chez NEAT ?"

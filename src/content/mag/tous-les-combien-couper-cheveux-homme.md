@@ -6,9 +6,9 @@ category: Coupe
 date: 2026-12-09
 order: 14
 readingTime: 4
-photo: mag-fade-nuque
-photoAlt: "Dégradé à la tondeuse sur la nuque chez NEAT, Paris 1er"
-photoPosition: "50% 40%"
+photo: mag-boucles-travail
+photoAlt: "Cheveux bouclés travaillés par un barbier NEAT, Paris 1er"
+photoPosition: "50% 35%"
 service: Classic NEAT #1
 faq:
   - q: "Tous les combien refaire un dégradé ?"

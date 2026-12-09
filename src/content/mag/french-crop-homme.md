@@ -7,8 +7,8 @@ date: 2026-12-09
 order: 17
 readingTime: 5
 photo: mag-french-crop
-photoAlt: "French crop avec frange droite, coupe homme courte"
-photoPosition: "50% 35%"
+photoAlt: "Coupe d'une frange au peigne et aux ciseaux chez NEAT, Paris 1er"
+photoPosition: "50% 40%"
 service: Classic NEAT #1
 faq:
   - q: "C'est quoi un french crop ?"
