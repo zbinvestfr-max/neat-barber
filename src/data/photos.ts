@@ -1,5 +1,18 @@
 /** Photos du salon (shooting NEAT). Astro les redimensionne et les convertit automatiquement. */
 import degradeBarbe from '../assets/photos/a06d68bc-image.jpg';
+import salonFacadeVitrine from '../assets/photos/salon-facade-vitrine.jpg';
+import rituelSoinVisage from '../assets/photos/rituel-soin-visage.jpg';
+import magCheveuxLongs from '../assets/photos/mag-cheveux-longs.jpg';
+import magMulet from '../assets/photos/mag-mulet.jpg';
+import magFrenchCrop from '../assets/photos/mag-french-crop.jpg';
+import magPrix from '../assets/photos/mag-prix.jpg';
+import magEnseigne from '../assets/photos/mag-enseigne.jpg';
+import magSoinServiette from '../assets/photos/mag-soin-serviette.jpg';
+import magFadeNuque from '../assets/photos/mag-fade-nuque.jpg';
+import magTaper from '../assets/photos/mag-taper.jpg';
+import magBarbeAdriana from '../assets/photos/mag-barbe-adriana.jpg';
+import magBarbeTaille from '../assets/photos/mag-barbe-taille.jpg';
+import magCoupeCourte from '../assets/photos/mag-coupe-courte.jpg';
 import salonDevanture from '../assets/photos/salon-devanture.jpg';
 import salonAmbiance from '../assets/photos/salon-ambiance.jpg';
 import salonServiette from '../assets/photos/salon-serviette.jpg';
@@ -40,6 +53,19 @@ import devantureTerrasse from '../assets/photos/devanture-terrasse.jpg';
 import sapiensPommade from '../assets/produits/pommade-mate.jpg';
 
 export const PHOTOS = {
+  'salon-facade-vitrine': { src: salonFacadeVitrine, alt: "La vitrine du barbier NEAT et sa terrasse, 18 rue des Bourdonnais, Paris 1er" },
+  'rituel-soin-visage': { src: rituelSoinVisage, alt: "Soin du visage et de la barbe pendant le rituel Signature NEAT" },
+  'mag-cheveux-longs': { src: magCheveuxLongs, alt: "Client NEAT aux cheveux longs blonds, à la sortie du salon" },
+  'mag-mulet': { src: magMulet, alt: "Coiffage d'une coupe longue à l'arrière au salon NEAT" },
+  'mag-french-crop': { src: magFrenchCrop, alt: "Coupe courte avec frange droite façon french crop" },
+  'mag-prix': { src: magPrix, alt: "Coupe homme en cours chez NEAT, barbier à Paris 1er" },
+  'mag-enseigne': { src: magEnseigne, alt: "Lettres NEAT sur la façade du salon, Paris 1er" },
+  'mag-soin-serviette': { src: magSoinServiette, alt: "Soin du visage après la serviette chaude chez NEAT" },
+  'mag-fade-nuque': { src: magFadeNuque, alt: "Dégradé à la tondeuse sur la nuque, cheveux bouclés, chez NEAT" },
+  'mag-taper': { src: magTaper, alt: "Taper fade derrière l'oreille à la tondeuse chez NEAT" },
+  'mag-barbe-adriana': { src: magBarbeAdriana, alt: "Barbière NEAT préparant une taille de barbe à la serviette" },
+  'mag-barbe-taille': { src: magBarbeTaille, alt: "Client à la barbe fournie pendant sa coupe chez NEAT" },
+  'mag-coupe-courte': { src: magCoupeCourte, alt: "Coupe courte texturée et barbe nette" },
   'salon-devanture': { src: salonDevanture, alt: "Devanture du barbershop NEAT, 18 rue des Bourdonnais, Paris 1er" },
   'salon-ambiance': { src: salonAmbiance, alt: "Barbiers NEAT au travail dans le salon, Paris 1er" },
   'salon-serviette': { src: salonServiette, alt: "Taille de barbe à la serviette chaude chez NEAT" },
