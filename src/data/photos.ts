@@ -51,7 +51,7 @@ export const PHOTOS = {
   'barbier-adriana': { src: barbierAdriana, alt: 'Adriana, barbière chez NEAT, en pleine taille de barbe' },
   'barbier-steven': { src: barbierSteven, alt: 'Steven, barbier chez NEAT, taille de barbe à la serviette chaude' },
   'barbier-clement': { src: barbierClement, alt: 'Clément, barbier chez NEAT, finition de coupe' },
-  'barbier-yves': { src: barbierYves, alt: 'Yves, barbier chez NEAT, dégradé à la tondeuse' },
+  'barbier-yves': { src: barbierYves, alt: 'Yves-Morgan, barbier chez NEAT, dégradé à la tondeuse' },
   'degrade-barbe': { src: degradeBarbe, alt: 'Dégradé et barbe taillée chez NEAT' },
   'fade-afro': { src: fadeAfro, alt: 'Dégradé sur cheveux afro, vu de profil' },
   'fade-boucles': { src: fadeBoucles, alt: 'Dégradé sur cheveux bouclés, vu de profil' },
