@@ -4,7 +4,7 @@ seoTitle: "Barbier près du Louvre à Paris 1er · NEAT"
 description: "Tu cherches un barbier près du Louvre ? NEAT est rue des Bourdonnais, entre le Louvre, Châtelet et le Pont Neuf. Accès, horaires, prestations et conseils."
 category: Quartier
 date: 2026-12-09
-order: 20
+order: 12
 readingTime: 4
 photo: vue-rivoli
 photoAlt: "Vue depuis le salon NEAT sur la rue des Bourdonnais, près du Louvre"

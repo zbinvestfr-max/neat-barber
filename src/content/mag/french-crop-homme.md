@@ -4,7 +4,7 @@ seoTitle: "French crop homme : la coupe courte qui va à tous"
 description: "French crop, crop texturé, crop avec dégradé : comment se porte la coupe crop homme, à qui elle va, comment la demander et la coiffer en 2 minutes."
 category: Coupe
 date: 2026-12-09
-order: 17
+order: 3
 readingTime: 5
 photo: mag-french-crop
 photoAlt: "Coupe d'une frange au peigne et aux ciseaux chez NEAT, Paris 1er"

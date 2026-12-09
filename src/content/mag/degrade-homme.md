@@ -4,7 +4,7 @@ seoTitle: "Dégradé homme : bas, mi ou haut, lequel choisir ?"
 description: "Dégradé bas, mi, haut ou américain : les différences, à qui ça va, combien de temps ça tient. Les conseils de nos barbiers à Paris 1er."
 category: Coupe
 date: 2026-12-03
-order: 3
+order: 5
 readingTime: 6
 photo: degrade-nuque
 photoAlt: "Dégradé homme vu de profil, réalisé au salon NEAT à Paris 1er"

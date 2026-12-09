@@ -4,7 +4,7 @@ seoTitle: "Quelle coupe homme selon ton visage et tes cheveux ?"
 description: "Visage rond, carré, long, cheveux fins ou golfes : les coupes qui équilibrent, celles à éviter, et comment en parler à ton barbier."
 category: Coupe
 date: 2026-12-03
-order: 9
+order: 20
 readingTime: 6
 photo: degrade-barbe
 photoAlt: "Dégradé net et barbe taillée, coupe réalisée chez NEAT à Paris 1er"

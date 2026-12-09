@@ -4,7 +4,7 @@ seoTitle: "Prix d'une coupe homme à Paris : combien compter ?"
 description: "Coupe, dégradé, barbe : combien coûte une coupe homme à Paris, ce qui fait varier le prix et ce que tu paies vraiment. Les tarifs NEAT à Paris 1er."
 category: Salon
 date: 2026-12-09
-order: 11
+order: 2
 readingTime: 5
 photo: mag-fauteuil
 photoAlt: "Fauteuil de barbier et cape NEAT dans le salon, Paris 1er"

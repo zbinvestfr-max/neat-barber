@@ -4,7 +4,7 @@ seoTitle: "Buzz cut homme : la coupe à ras, pour qui ?"
 description: "Buzz cut, coupe à ras, crew cut : les longueurs de sabot, à qui ça va, avec ou sans dégradé, et comment l'entretenir. Les conseils des barbiers NEAT."
 category: Coupe
 date: 2026-12-09
-order: 16
+order: 7
 readingTime: 5
 photo: fade-afro
 photoAlt: "Coupe courte avec dégradé sur cheveux crépus, réalisée chez NEAT à Paris 1er"

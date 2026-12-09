@@ -4,7 +4,7 @@ seoTitle: "Coupe cheveux bouclés et afro homme · NEAT Paris"
 description: "Dégradé sur boucles, afro, twists : les coupes qui mettent en valeur les cheveux bouclés et crépus, et la routine pour les garder définis."
 category: Coupe
 date: 2026-12-03
-order: 6
+order: 19
 readingTime: 7
 photo: afro-ciseaux
 photoAlt: "Dégradé sur cheveux bouclés réalisé chez NEAT, barbier à Paris 1er"

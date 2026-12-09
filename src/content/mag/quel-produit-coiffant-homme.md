@@ -4,7 +4,7 @@ seoTitle: "Quel produit coiffant homme choisir ? Le guide NEAT"
 description: "Poudre coiffante, pommade mate, spray au sel de mer ou crème bouclante : quel produit pour tes cheveux, comment l'appliquer et pourquoi on a choisi Sapiens."
 category: Produits
 date: 2026-12-03
-order: 5
+order: 10
 readingTime: 7
 photo: sapiens-pommade
 photoAlt: "Pommade mate Sapiens vendue au salon NEAT à Paris 1er"

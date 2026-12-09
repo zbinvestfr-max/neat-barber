@@ -4,7 +4,7 @@ seoTitle: "Coupe mulet homme : le mullet moderne en 2026"
 description: "Mulet texturé, burst fade, mullet discret : les versions modernes du mulet homme, à qui ça va, comment le demander et l'entretenir. Par les barbiers NEAT."
 category: Coupe
 date: 2026-12-09
-order: 15
+order: 1
 readingTime: 5
 photo: mag-mulet
 photoAlt: "Coupe longue à l'arrière coiffée au salon NEAT, Paris 1er"

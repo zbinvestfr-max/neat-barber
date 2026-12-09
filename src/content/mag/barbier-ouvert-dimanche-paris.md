@@ -4,7 +4,7 @@ seoTitle: "Barbier ouvert le dimanche à Paris 1er · NEAT"
 description: "Besoin d'une coupe le dimanche à Paris ? NEAT, barbier à Châtelet, est ouvert 7j/7 de 10h à 20h. Nos conseils pour réserver et profiter du quartier."
 category: Salon
 date: 2026-12-09
-order: 12
+order: 4
 readingTime: 4
 photo: facade-large
 photoAlt: "La devanture du barbier NEAT, rue des Bourdonnais à Paris 1er"

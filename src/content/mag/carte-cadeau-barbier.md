@@ -4,7 +4,7 @@ seoTitle: "Carte cadeau barbier à Paris : l'idée cadeau homme"
 description: "Pas d'idée de cadeau pour un homme ? Offre une coupe, une barbe ou le rituel Signature chez NEAT, barbier à Paris 1er. Comment ça marche, quoi choisir."
 category: Salon
 date: 2026-12-09
-order: 13
+order: 8
 readingTime: 4
 photo: mag-devanture-cadeau
 photoAlt: "La devanture du barbier NEAT, rue des Bourdonnais à Paris 1er"

@@ -4,7 +4,7 @@ seoTitle: "Taper fade, burst fade, low fade : lequel choisir ?"
 description: "Taper, burst, low ou mid fade : les différences en clair, à qui ça va et quoi demander à ton barbier. Les conseils de NEAT, barbier à Paris 1er."
 category: Coupe
 date: 2026-12-03
-order: 1
+order: 11
 readingTime: 7
 photo: mag-taper
 photoAlt: "Taper fade derrière l'oreille réalisé chez NEAT, Paris 1er"

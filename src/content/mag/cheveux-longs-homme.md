@@ -4,7 +4,7 @@ seoTitle: "Cheveux longs homme : coupes et entretien"
 description: "Laisser pousser sans passer par la phase moche, les coupes mi-longues qui marchent et comment entretenir des cheveux longs. Par les barbiers NEAT."
 category: Coupe
 date: 2026-12-03
-order: 4
+order: 14
 readingTime: 7
 photo: mag-cheveux-longs
 photoAlt: "Cheveux longs blonds, client NEAT à Paris 1er"

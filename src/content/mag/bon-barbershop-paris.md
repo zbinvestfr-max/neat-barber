@@ -4,7 +4,7 @@ seoTitle: "Barbershop Paris : 7 signes d'un bon barbier · NEAT"
 description: "Diagnostic, propreté, prix affichés, avis, ambiance : 7 signes qui montrent qu'un barbershop à Paris vaut le coup. Et pourquoi on a ouvert NEAT à Châtelet."
 category: Salon
 date: 2026-12-03
-order: 8
+order: 15
 readingTime: 6
 photo: mag-barbershop-devanture
 photoAlt: "Client devant la devanture du barbershop NEAT, rue des Bourdonnais à Paris 1er"

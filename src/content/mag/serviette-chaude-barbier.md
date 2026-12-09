@@ -4,7 +4,7 @@ seoTitle: "Serviette chaude chez le barbier : à quoi ça sert ?"
 description: "Pourquoi les barbiers posent une serviette chaude avant de travailler la barbe, ce que ça change pour ta peau, et comment se passe le soin chez NEAT à Paris."
 category: Barbe
 date: 2026-12-09
-order: 19
+order: 6
 readingTime: 4
 photo: mag-soin-serviette
 photoAlt: "Soin du visage après la serviette chaude chez NEAT"

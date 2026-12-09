@@ -4,7 +4,7 @@ seoTitle: "Entretenir et tailler sa barbe : le guide NEAT"
 description: "Tailler sa barbe, faire les contours, le dégradé de barbe, l'huile : tout pour une barbe nette, et quand passer chez le barbier."
 category: Barbe
 date: 2026-12-03
-order: 7
+order: 17
 readingTime: 7
 photo: mag-barbe-taille
 photoAlt: "Barbe taillée aux contours nets, client NEAT à Paris 1er"

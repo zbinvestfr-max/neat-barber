@@ -4,7 +4,7 @@ seoTitle: "Cheveux qui se dégarnissent : quelle coupe homme ?"
 description: "Golfes, front qui recule, sommet plus clairsemé : les coupes homme qui marchent quand on se dégarnit, celles à éviter, et les conseils de nos barbiers."
 category: Coupe
 date: 2026-12-09
-order: 18
+order: 9
 readingTime: 5
 photo: mag-portrait-client
 photoAlt: "Client NEAT avec un coiffage texturé et une barbe courte"

@@ -4,7 +4,7 @@ seoTitle: "Tous les combien se couper les cheveux (homme) ?"
 description: "Dégradé, coupe classique, cheveux longs, barbe : à quelle fréquence passer chez le barbier selon ta coupe. Le guide simple des barbiers NEAT à Paris."
 category: Coupe
 date: 2026-12-09
-order: 14
+order: 13
 readingTime: 4
 photo: mag-boucles-travail
 photoAlt: "Cheveux bouclés travaillés par un barbier NEAT, Paris 1er"

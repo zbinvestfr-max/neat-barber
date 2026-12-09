@@ -4,7 +4,7 @@ seoTitle: "Châtelet, Rivoli, Pont Neuf : nos adresses autour du salon"
 description: "Sneakers, parfums, cafés, restos et bars : nos adresses préférées autour de Châtelet, de la rue de Rivoli et du Pont Neuf, à deux pas du salon NEAT."
 category: Quartier
 date: 2026-12-03
-order: 10
+order: 18
 readingTime: 6
 photo: terrasse-rue
 photoAlt: "Vue de la rue des Bourdonnais, près de la rue de Rivoli, devant le salon NEAT"
