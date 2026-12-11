@@ -92,6 +92,9 @@ const extra = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 
     <!-- Consentement cookies (Google Consent Mode + chargement différé GTM) -->
     <script is:inline src="/js/consent.js"></script>
+    <!-- Vercel Web Analytics : mesure d'audience sans cookie ni identifiant persistant -->
+    <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
     <script is:inline>
       // Logo secondaire : même hauteur que les capitales de « NEAT », quelle que soit la police chargée
       (function () {
