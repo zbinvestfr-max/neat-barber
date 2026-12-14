@@ -15,6 +15,36 @@
       "source": "/le-mag/page/:n",
       "destination": "/le-mag",
       "permanent": true
+    },
+    {
+      "source": "/le-mag/limportance-dune-coupe-qui-reflete-votre-personnalite",
+      "destination": "/le-mag/coupe-homme-tendance-2026",
+      "permanent": true
+    },
+    {
+      "source": "/le-mag/lusage-de-lintelligence-artificielle-dans-le-monde-de-la-coiffure",
+      "destination": "/le-mag",
+      "permanent": true
+    },
+    {
+      "source": "/le-mag/trouver-le-meilleur-barbier-sur-paris",
+      "destination": "/le-mag/bon-barbershop-paris",
+      "permanent": true
+    },
+    {
+      "source": "/le-mag/de-la-coupe-a-la-culture-pourquoi-neat-est-le-nouveau-repere-des-hommes-parisiens",
+      "destination": "/salon",
+      "permanent": true
+    },
+    {
+      "source": "/le-mag/quest-ce-que-la-coupe-buzz-cut",
+      "destination": "/le-mag/buzz-cut-homme",
+      "permanent": true
+    },
+    {
+      "source": "/le-mag/coupes-tendances-homme-2024",
+      "destination": "/le-mag/coupe-homme-tendance-2026",
+      "permanent": true
     }
   ],
   "headers": [
