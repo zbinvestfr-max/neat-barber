@@ -1,7 +1,7 @@
 ---
 title: "Coupe homme 2026 : les 8 tendances de l'année"
-seoTitle: "Coupe homme 2026 : les 8 tendances de l'année"
-description: "French crop, burst fade, mulet moderne, buzz cut, mi-longs… les coupes homme qui marchent en 2026, à qui elles vont et comment les demander."
+seoTitle: "Coupe homme 2026 : 8 coupes tendance, courtes ou dégradées"
+description: "Coupe homme 2026 : french crop, burst fade, mulet, buzz cut, mi-longs. Les 8 coupes de cheveux tendance, à qui elles vont et comment les demander à ton barbier."
 category: Coupe
 date: 2026-12-03
 order: 16
